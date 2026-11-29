@@ -71,9 +71,104 @@
       "status": "BLOCKED",
       "payment_terms": "None",
       "email": "unknown@shadyshell.xyz"
+    },
+    {
+      "id": "VEND-006",
+      "name": "R J DOT COM",
+      "aliases": [
+        "R J DOT COM"
+      ],
+      "tax_id": "18BVUPS3173G1ZW",
+      "status": "APPROVED",
+      "payment_terms": "Net 30",
+      "email": "billing@rjdotcom.com"
     }
   ],
   "purchase_orders": [
+    {
+      "po_number": "PO-2026-105",
+      "vendor_id": "VEND-006",
+      "vendor_name": "R J DOT COM",
+      "issue_date": "2026-11-29",
+      "status": "OPEN",
+      "currency": "USD",
+      "total_amount": 259100.0,
+      "remaining_balance": 259100.0,
+      "line_items": [
+        {
+          "item_id": "ITEM-PO-2026-105-1",
+          "description": "PROMETHEAN ACTIVE BOARD 78 Inch",
+          "quantity": 1,
+          "unit_price": 55000.0,
+          "total_price": 55000.0,
+          "billed_quantity": 0
+        },
+        {
+          "item_id": "ITEM-PO-2026-105-2",
+          "description": "HITACHI UST LCD PROJECTOR CPA 222WN",
+          "quantity": 1,
+          "unit_price": 72600.0,
+          "total_price": 72600.0,
+          "billed_quantity": 0
+        },
+        {
+          "item_id": "ITEM-PO-2026-105-3",
+          "description": "SPECTRON DOCUMENT SCANNER P5100",
+          "quantity": 1,
+          "unit_price": 22800.0,
+          "total_price": 22800.0,
+          "billed_quantity": 0
+        },
+        {
+          "item_id": "ITEM-PO-2026-105-4",
+          "description": "DESKTOP COMPUTER CORE I3",
+          "quantity": 1,
+          "unit_price": 32000.0,
+          "total_price": 32000.0,
+          "billed_quantity": 0
+        },
+        {
+          "item_id": "ITEM-PO-2026-105-5",
+          "description": "BOSCH MIXING AMPLIFIER PLE-1ME 120",
+          "quantity": 1,
+          "unit_price": 22500.0,
+          "total_price": 22500.0,
+          "billed_quantity": 0
+        },
+        {
+          "item_id": "ITEM-PO-2026-105-6",
+          "description": "QUEST SURFACE MOUNT SPEAKER MS-401",
+          "quantity": 4,
+          "unit_price": 6800.0,
+          "total_price": 27200.0,
+          "billed_quantity": 0
+        },
+        {
+          "item_id": "ITEM-PO-2026-105-7",
+          "description": "DUEL WIRELESS MICROPHONE SET",
+          "quantity": 1,
+          "unit_price": 7500.0,
+          "total_price": 7500.0,
+          "billed_quantity": 0
+        },
+        {
+          "item_id": "ITEM-PO-2026-105-8",
+          "description": "6U EQUIPMENT RACK",
+          "quantity": 1,
+          "unit_price": 12500.0,
+          "total_price": 12500.0,
+          "billed_quantity": 0
+        },
+        {
+          "item_id": "ITEM-PO-2026-105-9",
+          "description": "COMPLETE INSTALLATION CHARGE",
+          "quantity": 1,
+          "unit_price": 7000.0,
+          "total_price": 7000.0,
+          "billed_quantity": 0
+        }
+      ]
+    },
     {
       "po_number": "PO-2026-101",
       "vendor_id": "VEND-001",

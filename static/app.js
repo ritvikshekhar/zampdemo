@@ -303,8 +303,10 @@ function initUpload() {
 }
 
 async function handleFileUpload(file) {
-  if (file.type !== 'application/pdf') {
-    showToast('Please upload a valid PDF document', 'warning');
+  const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+  const isImage = file.type.startsWith('image/') || file.name.match(/\.(png|jpe?g)$/i);
+  if (!isPdf && !isImage) {
+    showToast('Please upload a PDF document or invoice photo (JPG/PNG)', 'warning');
     return;
   }
 

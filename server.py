@@ -131,6 +131,19 @@ async def process_invoice_endpoint(
         target_path = os.path.join(UPLOADS_DIR, safe_name)
         with open(target_path, "wb") as buffer:
             shutil.copyfileobj(file.file, buffer)
+        # Convert image (PNG/JPG) to PDF for universal preview and extraction
+        if target_path.lower().endswith((".png", ".jpg", ".jpeg")):
+            try:
+                import pymupdf
+                pdf_target = os.path.splitext(target_path)[0] + ".pdf"
+                img_doc = pymupdf.open(target_path)
+                pdf_bytes = img_doc.convert_to_pdf()
+                with open(pdf_target, "wb") as f_out:
+                    f_out.write(pdf_bytes)
+                img_doc.close()
+                target_path = pdf_target
+            except Exception:
+                pass
     elif filename:
         target_path = os.path.join(SAMPLES_DIR, filename)
         if not os.path.exists(target_path):

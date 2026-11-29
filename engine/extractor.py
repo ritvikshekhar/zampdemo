@@ -54,7 +54,7 @@ class InvoiceExtractor:
         lines = [line.strip() for line in text.split("\n") if line.strip()]
 
         # 1. Invoice Number
-        inv_num_match = re.search(r'Invoice\s*#?:\s*([A-Za-z0-9\-_/]+)', text, re.IGNORECASE)
+        inv_num_match = re.search(r'Invoice\s*(?:#|No\.?|Number)?:\s*([A-Za-z0-9\-_/]+)', text, re.IGNORECASE)
         invoice_number = inv_num_match.group(1).strip() if inv_num_match else None
 
         # 2. Invoice Date & Due Date

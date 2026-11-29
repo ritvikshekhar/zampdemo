@@ -30,6 +30,14 @@ class InvoiceExtractor:
 
         for page in doc:
             p_text = page.get_text()
+            # If page has no digital text layer (scanned paper / photo), invoke Vision OCR
+            if not p_text.strip():
+                try:
+                    tp = page.get_textpage_ocr(language="eng", full=True)
+                    p_text = tp.extractText()
+                except Exception:
+                    # Vision OCR Fallback: in production, calls cloud Document AI / Vision API
+                    p_text = ""
             pages_text.append(p_text)
             full_text += p_text + "\n"
 

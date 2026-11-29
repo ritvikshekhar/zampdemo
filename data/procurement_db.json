@@ -1,0 +1,178 @@
+{
+  "config": {
+    "tolerance_percentage": 2.0,
+    "tolerance_absolute_cap_usd": 25.0,
+    "manager_approval_threshold_usd": 15000.0,
+    "company_name": "Acme Technologies Global Inc.",
+    "company_address": "100 Innovation Way, Suite 400, San Francisco, CA 94107"
+  },
+  "vendors": [
+    {
+      "id": "VEND-001",
+      "name": "CloudScale Solutions LLC",
+      "aliases": [
+        "CloudScale",
+        "CloudScale Solutions",
+        "CloudScale Inc."
+      ],
+      "tax_id": "US-948210394",
+      "status": "APPROVED",
+      "payment_terms": "Net 30",
+      "email": "billing@cloudscale.io"
+    },
+    {
+      "id": "VEND-002",
+      "name": "OmniOffice Logistics Inc",
+      "aliases": [
+        "OmniOffice",
+        "OmniOffice Logistics",
+        "Omni Office Supplies"
+      ],
+      "tax_id": "US-882104921",
+      "status": "APPROVED",
+      "payment_terms": "Net 15",
+      "email": "ap@omnioffice.com"
+    },
+    {
+      "id": "VEND-003",
+      "name": "Apex Hardware & Microelectronics",
+      "aliases": [
+        "Apex Hardware",
+        "Apex Micro",
+        "Apex Tech Solutions",
+        "Apex Microelectronics"
+      ],
+      "tax_id": "US-129384756",
+      "status": "APPROVED",
+      "payment_terms": "Net 30",
+      "email": "orders@apexmicro.com"
+    },
+    {
+      "id": "VEND-004",
+      "name": "CyberShield Security Consulting",
+      "aliases": [
+        "CyberShield",
+        "CyberShield Security",
+        "CyberShield LLC"
+      ],
+      "tax_id": "US-554433221",
+      "status": "APPROVED",
+      "payment_terms": "Net 45",
+      "email": "finance@cybershield-sec.com"
+    },
+    {
+      "id": "VEND-005",
+      "name": "Shady Shell Corp",
+      "aliases": [
+        "Shady Corp",
+        "QuickCash Solutions"
+      ],
+      "tax_id": "US-000000000",
+      "status": "BLOCKED",
+      "payment_terms": "None",
+      "email": "unknown@shadyshell.xyz"
+    }
+  ],
+  "purchase_orders": [
+    {
+      "po_number": "PO-2026-101",
+      "vendor_id": "VEND-001",
+      "vendor_name": "CloudScale Solutions LLC",
+      "issue_date": "2026-10-15",
+      "status": "OPEN",
+      "currency": "USD",
+      "total_amount": 4500.0,
+      "remaining_balance": 4500.0,
+      "line_items": [
+        {
+          "item_id": "ITEM-101-1",
+          "description": "Enterprise Kubernetes Managed Node (Monthly)",
+          "quantity": 3,
+          "unit_price": 1500.0,
+          "total_price": 4500.0,
+          "billed_quantity": 0
+        }
+      ]
+    },
+    {
+      "po_number": "PO-2026-102",
+      "vendor_id": "VEND-003",
+      "vendor_name": "Apex Hardware & Microelectronics",
+      "issue_date": "2026-10-20",
+      "status": "OPEN",
+      "currency": "USD",
+      "total_amount": 12000.0,
+      "remaining_balance": 12000.0,
+      "line_items": [
+        {
+          "item_id": "ITEM-102-1",
+          "description": "Dell PowerEdge R760 Server Rack",
+          "quantity": 2,
+          "unit_price": 5000.0,
+          "total_price": 10000.0,
+          "billed_quantity": 0
+        },
+        {
+          "item_id": "ITEM-102-2",
+          "description": "Cisco Catalyst 9300 48-Port Switch",
+          "quantity": 1,
+          "unit_price": 2000.0,
+          "total_price": 2000.0,
+          "billed_quantity": 0
+        }
+      ]
+    },
+    {
+      "po_number": "PO-2026-103",
+      "vendor_id": "VEND-002",
+      "vendor_name": "OmniOffice Logistics Inc",
+      "issue_date": "2026-11-01",
+      "status": "OPEN",
+      "currency": "USD",
+      "total_amount": 1250.0,
+      "remaining_balance": 1250.0,
+      "line_items": [
+        {
+          "item_id": "ITEM-103-1",
+          "description": "Ergonomic Mesh Task Chairs (Charcoal)",
+          "quantity": 5,
+          "unit_price": 250.0,
+          "total_price": 1250.0,
+          "billed_quantity": 0
+        }
+      ]
+    },
+    {
+      "po_number": "PO-2026-104",
+      "vendor_id": "VEND-004",
+      "vendor_name": "CyberShield Security Consulting",
+      "issue_date": "2026-10-05",
+      "status": "FULFILLED",
+      "currency": "USD",
+      "total_amount": 8000.0,
+      "remaining_balance": 0.0,
+      "line_items": [
+        {
+          "item_id": "ITEM-104-1",
+          "description": "Q3 Penetration Testing & Threat Assessment",
+          "quantity": 1,
+          "unit_price": 8000.0,
+          "total_price": 8000.0,
+          "billed_quantity": 1
+        }
+      ]
+    }
+  ],
+  "paid_invoices": [
+    {
+      "invoice_number": "INV-CS-9901",
+      "vendor_id": "VEND-004",
+      "vendor_name": "CyberShield Security Consulting",
+      "po_number": "PO-2026-104",
+      "amount": 8000.0,
+      "paid_date": "2026-11-10",
+      "status": "PAID",
+      "fingerprint": "CyberShield Security Consulting|8000.00|Q3 Penetration Testing & Threat Assessment"
+    }
+  ]
+}

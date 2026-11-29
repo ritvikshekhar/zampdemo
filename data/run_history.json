@@ -1,0 +1,2288 @@
+[
+  {
+    "run_id": "RUN-20261129170241-4ccff0",
+    "timestamp": "2026-11-29T17:02:41.576259",
+    "pdf_filename": "01_happy_path_clean.pdf",
+    "invoice_number": "INV-CS-10492",
+    "vendor_name": "CloudScale Solutions LLC",
+    "po_number": "PO-2026-101",
+    "total_due": 4500.0,
+    "decision": "APPROVED",
+    "reason_code": "CLEAN_MATCH",
+    "headline": "Ready to pay",
+    "executive_summary": "Items and prices match PO-2026-101. Vendor is approved under Net 30 terms.",
+    "recommended_action": "Approved for payment.",
+    "discrepancies": [],
+    "rules_evaluated": [
+      {
+        "rule_id": "RULE-DUP-01",
+        "name": "Duplicate Invoice Detection",
+        "status": "PASS",
+        "severity": "INFO",
+        "detail": "No previous payments found for this invoice."
+      },
+      {
+        "rule_id": "RULE-VEND-01",
+        "name": "Vendor Registry Verification",
+        "status": "PASS",
+        "severity": "INFO",
+        "detail": "Vendor verified: 'CloudScale Solutions LLC' (Tax ID: US-948210394)."
+      },
+      {
+        "rule_id": "RULE-PO-01",
+        "name": "Purchase Order Association",
+        "status": "PASS",
+        "severity": "INFO",
+        "detail": "Linked to PO 'PO-2026-101' (Status: OPEN, Remaining Budget: $4,500.00)."
+      },
+      {
+        "rule_id": "RULE-LINE-01",
+        "name": "Line Item Contract Price Matching",
+        "status": "PASS",
+        "severity": "INFO",
+        "detail": "All line items match contracted rates and quantities."
+      },
+      {
+        "rule_id": "RULE-TOL-01",
+        "name": "Price & Surcharge Tolerance Policy",
+        "status": "PASS",
+        "severity": "INFO",
+        "detail": "Invoice totals strictly conform to PO expectations."
+      }
+    ],
+    "extracted_data": {
+      "invoice_number": "INV-CS-10492",
+      "invoice_date": "2026-11-20",
+      "due_date": "2026-12-20",
+      "po_reference": "PO-2026-101",
+      "vendor_name": "CloudScale Solutions LLC",
+      "vendor_tax_id": "US-948210394",
+      "subtotal": 4500.0,
+      "tax": 0.0,
+      "extra_fee_label": null,
+      "extra_fee_amount": 0.0,
+      "total_due": 4500.0,
+      "line_items": [
+        {
+          "description": "Enterprise Kubernetes Managed Node (Monthly)",
+          "quantity": 3,
+          "unit_price": 1500.0,
+          "total_price": 4500.0
+        }
+      ],
+      "raw_text": "CloudScale Solutions LLC\n500 Cloud Valley Pkwy, Suite 200\nAustin, TX 78701\nTax ID / EIN: US-948210394\nINVOICE\nInvoice #: INV-CS-10492\nDate: 2026-11-20\nPayment Due: 2026-12-20\nPO Reference: PO-2026-101\nBILL TO:\nREMIT PAYMENT TO:\nAcme Technologies Global Inc.\nAttn: Accounts Payable\n100 Innovation Way, Suite 400\nSan Francisco, CA 94107\nCloudScale Solutions LLC\nACH / Wire Transfer Preferred\nterms: Net 30\nDESCRIPTION\nQTY\nUNIT PRICE\nAMOUNT\nEnterprise Kubernetes Managed Node (Monthly)\n3\n$1,500.00\n$4,500.00\nThank you for your business! Net 30 payment terms apply.\nSubtotal:\n$4,500.00\nTax (Estimated / Exempt):\n$0.00\nTotal Due:\n$4,500.00\n\n",
+      "page_count": 1,
+      "filename": "01_happy_path_clean.pdf"
+    },
+    "line_item_matches": [
+      {
+        "invoice_item": {
+          "description": "Enterprise Kubernetes Managed Node (Monthly)",
+          "quantity": 3,
+          "unit_price": 1500.0,
+          "total_price": 4500.0
+        },
+        "matched_po_item": {
+          "item_id": "ITEM-101-1",
+          "description": "Enterprise Kubernetes Managed Node (Monthly)",
+          "quantity": 3,
+          "unit_price": 1500.0,
+          "total_price": 4500.0,
+          "billed_quantity": 0
+        },
+        "match_type": "EXACT_MATCH",
+        "similarity": 1.0,
+        "qty_billed": 3,
+        "qty_ordered": 3,
+        "unit_price_billed": 1500.0,
+        "unit_price_contracted": 1500.0,
+        "unit_price_diff": 0.0,
+        "unit_price_pct_diff": 0.0,
+        "amount_billed": 4500.0,
+        "amount_contracted": 4500.0,
+        "amount_diff": 0.0
+      }
+    ],
+    "vendor_match": {
+      "matched": true,
+      "status": "APPROVED",
+      "vendor_record": {
+        "id": "VEND-001",
+        "name": "CloudScale Solutions LLC",
+        "aliases": [
+          "CloudScale",
+          "CloudScale Solutions",
+          "CloudScale Inc."
+        ],
+        "tax_id": "US-948210394",
+        "status": "APPROVED",
+        "payment_terms": "Net 30",
+        "email": "billing@cloudscale.io"
+      },
+      "confidence": 1.0,
+      "notes": "Vendor verified: 'CloudScale Solutions LLC' (Tax ID: US-948210394)."
+    },
+    "po_match": {
+      "matched": true,
+      "method": "EXPLICIT_PO_NUMBER",
+      "po_record": {
+        "po_number": "PO-2026-101",
+        "vendor_id": "VEND-001",
+        "vendor_name": "CloudScale Solutions LLC",
+        "issue_date": "2026-10-15",
+        "status": "OPEN",
+        "currency": "USD",
+        "total_amount": 4500.0,
+        "remaining_balance": 4500.0,
+        "line_items": [
+          {
+            "item_id": "ITEM-101-1",
+            "description": "Enterprise Kubernetes Managed Node (Monthly)",
+            "quantity": 3,
+            "unit_price": 1500.0,
+            "total_price": 4500.0,
+            "billed_quantity": 0
+          }
+        ]
+      },
+      "confidence": 1.0,
+      "notes": "Matched explicit Purchase Order 'PO-2026-101'."
+    },
+    "total_duration_ms": 18.4,
+    "stages": [
+      {
+        "stage_id": 1,
+        "name": "Document Ingestion & Optical Parsing",
+        "status": "COMPLETED",
+        "duration_ms": 18.0,
+        "summary": "Extracted 1 page(s) and 1 line item candidates from PDF.",
+        "data": {
+          "filename": "01_happy_path_clean.pdf",
+          "page_count": 1,
+          "raw_characters": 636
+        }
+      },
+      {
+        "stage_id": 2,
+        "name": "Entity Normalization & Structuring",
+        "status": "COMPLETED",
+        "duration_ms": 0.0,
+        "summary": "Structured Invoice #INV-CS-10492 from vendor 'CloudScale Solutions LLC'. Total: $4,500.00.",
+        "data": {
+          "invoice_number": "INV-CS-10492",
+          "invoice_date": "2026-11-20",
+          "due_date": "2026-12-20",
+          "po_reference": "PO-2026-101",
+          "vendor_name": "CloudScale Solutions LLC",
+          "vendor_tax_id": "US-948210394",
+          "line_items_count": 1,
+          "subtotal": 4500.0,
+          "tax": 0.0,
+          "extra_fee": 0.0,
+          "total_due": 4500.0
+        }
+      },
+      {
+        "stage_id": 3,
+        "name": "Procurement Cross-Referencing & 3-Way Match",
+        "status": "COMPLETED",
+        "duration_ms": 0.3,
+        "summary": "Vendor match: APPROVED | PO match: EXPLICIT_PO_NUMBER | Matched 1 line item(s).",
+        "data": {
+          "vendor_match": {
+            "matched": true,
+            "status": "APPROVED",
+            "vendor_record": {
+              "id": "VEND-001",
+              "name": "CloudScale Solutions LLC",
+              "aliases": [
+                "CloudScale",
+                "CloudScale Solutions",
+                "CloudScale Inc."
+              ],
+              "tax_id": "US-948210394",
+              "status": "APPROVED",
+              "payment_terms": "Net 30",
+              "email": "billing@cloudscale.io"
+            },
+            "confidence": 1.0,
+            "notes": "Vendor verified: 'CloudScale Solutions LLC' (Tax ID: US-948210394)."
+          },
+          "po_match": {
+            "matched": true,
+            "method": "EXPLICIT_PO_NUMBER",
+            "po_record": {
+              "po_number": "PO-2026-101",
+              "vendor_id": "VEND-001",
+              "vendor_name": "CloudScale Solutions LLC",
+              "issue_date": "2026-10-15",
+              "status": "OPEN",
+              "currency": "USD",
+              "total_amount": 4500.0,
+              "remaining_balance": 4500.0,
+              "line_items": [
+                {
+                  "item_id": "ITEM-101-1",
+                  "description": "Enterprise Kubernetes Managed Node (Monthly)",
+                  "quantity": 3,
+                  "unit_price": 1500.0,
+                  "total_price": 4500.0,
+                  "billed_quantity": 0
+                }
+              ]
+            },
+            "confidence": 1.0,
+            "notes": "Matched explicit Purchase Order 'PO-2026-101'."
+          },
+          "line_item_matches": [
+            {
+              "invoice_item": {
+                "description": "Enterprise Kubernetes Managed Node (Monthly)",
+                "quantity": 3,
+                "unit_price": 1500.0,
+                "total_price": 4500.0
+              },
+              "matched_po_item": {
+                "item_id": "ITEM-101-1",
+                "description": "Enterprise Kubernetes Managed Node (Monthly)",
+                "quantity": 3,
+                "unit_price": 1500.0,
+                "total_price": 4500.0,
+                "billed_quantity": 0
+              },
+              "match_type": "EXACT_MATCH",
+              "similarity": 1.0,
+              "qty_billed": 3,
+              "qty_ordered": 3,
+              "unit_price_billed": 1500.0,
+              "unit_price_contracted": 1500.0,
+              "unit_price_diff": 0.0,
+              "unit_price_pct_diff": 0.0,
+              "amount_billed": 4500.0,
+              "amount_contracted": 4500.0,
+              "amount_diff": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "stage_id": 4,
+        "name": "Business Rules & Tolerance Evaluation",
+        "status": "COMPLETED",
+        "duration_ms": 0.1,
+        "summary": "Evaluated 5 policies. Rules status: APPROVED.",
+        "data": {
+          "rules_evaluated": [
+            {
+              "rule_id": "RULE-DUP-01",
+              "name": "Duplicate Invoice Detection",
+              "status": "PASS",
+              "severity": "INFO",
+              "detail": "No previous payments found for this invoice."
+            },
+            {
+              "rule_id": "RULE-VEND-01",
+              "name": "Vendor Registry Verification",
+              "status": "PASS",
+              "severity": "INFO",
+              "detail": "Vendor verified: 'CloudScale Solutions LLC' (Tax ID: US-948210394)."
+            },
+            {
+              "rule_id": "RULE-PO-01",
+              "name": "Purchase Order Association",
+              "status": "PASS",
+              "severity": "INFO",
+              "detail": "Linked to PO 'PO-2026-101' (Status: OPEN, Remaining Budget: $4,500.00)."
+            },
+            {
+              "rule_id": "RULE-LINE-01",
+              "name": "Line Item Contract Price Matching",
+              "status": "PASS",
+              "severity": "INFO",
+              "detail": "All line items match contracted rates and quantities."
+            },
+            {
+              "rule_id": "RULE-TOL-01",
+              "name": "Price & Surcharge Tolerance Policy",
+              "status": "PASS",
+              "severity": "INFO",
+              "detail": "Invoice totals strictly conform to PO expectations."
+            }
+          ],
+          "discrepancies": []
+        }
+      },
+      {
+        "stage_id": 5,
+        "name": "Decision Synthesis & Action Routing",
+        "status": "COMPLETED",
+        "duration_ms": 0.0,
+        "summary": "Final Decision: APPROVED. Approved for payment.",
+        "data": {
+          "decision": "APPROVED",
+          "reason_code": "CLEAN_MATCH",
+          "executive_summary": "Items and prices match PO-2026-101. Vendor is approved under Net 30 terms.",
+          "recommended_action": "Approved for payment."
+        }
+      }
+    ]
+  },
+  {
+    "run_id": "RUN-20261129165823-c6a3d2",
+    "timestamp": "2026-11-29T16:58:23.036738",
+    "pdf_filename": "06_vendor_alias_implied_po.pdf",
+    "invoice_number": "INV-ATS-771",
+    "vendor_name": "Apex Tech Solutions",
+    "po_number": "PO-2026-102",
+    "total_due": 2000.0,
+    "decision": "APPROVED",
+    "reason_code": "CLEAN_MATCH",
+    "headline": "Ready to pay",
+    "executive_summary": "Items and prices match PO-2026-102. Vendor is approved under Net 30 terms.",
+    "recommended_action": "Approved for payment.",
+    "discrepancies": [],
+    "rules_evaluated": [
+      {
+        "rule_id": "RULE-DUP-01",
+        "name": "Duplicate Invoice Detection",
+        "status": "PASS",
+        "severity": "INFO",
+        "detail": "No previous payments found for this invoice."
+      },
+      {
+        "rule_id": "RULE-VEND-01",
+        "name": "Vendor Registry Verification",
+        "status": "PASS",
+        "severity": "INFO",
+        "detail": "Resolved vendor alias 'Apex Tech Solutions' to registered legal entity 'Apex Hardware & Microelectronics'."
+      },
+      {
+        "rule_id": "RULE-PO-01",
+        "name": "Purchase Order Association",
+        "status": "PASS",
+        "severity": "INFO",
+        "detail": "Linked to PO 'PO-2026-102' (Status: OPEN, Remaining Budget: $12,000.00)."
+      },
+      {
+        "rule_id": "RULE-LINE-01",
+        "name": "Line Item Contract Price Matching",
+        "status": "PASS",
+        "severity": "INFO",
+        "detail": "All line items match contracted rates and quantities."
+      },
+      {
+        "rule_id": "RULE-TOL-01",
+        "name": "Price & Surcharge Tolerance Policy",
+        "status": "PASS",
+        "severity": "INFO",
+        "detail": "Invoice totals strictly conform to PO expectations."
+      }
+    ],
+    "extracted_data": {
+      "invoice_number": "INV-ATS-771",
+      "invoice_date": "2026-11-26",
+      "due_date": "2026-12-26",
+      "po_reference": "Pending / Verbal PO",
+      "vendor_name": "Apex Tech Solutions",
+      "vendor_tax_id": "US-129384756",
+      "subtotal": 2000.0,
+      "tax": 0.0,
+      "extra_fee_label": null,
+      "extra_fee_amount": 0.0,
+      "total_due": 2000.0,
+      "line_items": [
+        {
+          "description": "Cisco Catalyst 9300 48-Port Switch",
+          "quantity": 1,
+          "unit_price": 2000.0,
+          "total_price": 2000.0
+        }
+      ],
+      "raw_text": "Apex Tech Solutions\n1200 Silicon Ave, Suite B\nSan Jose, CA 95134\nTax ID / EIN: US-129384756\nINVOICE\nInvoice #: INV-ATS-771\nDate: 2026-11-26\nPayment Due: 2026-12-26\nPO Reference: Pending / Verbal PO\nBILL TO:\nREMIT PAYMENT TO:\nAcme Technologies Global Inc.\nAttn: Accounts Payable\n100 Innovation Way, Suite 400\nSan Francisco, CA 94107\nApex Tech Solutions\nACH / Wire Transfer Preferred\nterms: Net 30\nDESCRIPTION\nQTY\nUNIT PRICE\nAMOUNT\nCisco Catalyst 9300 48-Port Switch\n1\n$2,000.00\n$2,000.00\nHardware fulfillment dispatched as verbal agreement under\nMaster Hardware Agreement.\nSubtotal:\n$2,000.00\nTax (Estimated / Exempt):\n$0.00\nTotal Due:\n$2,000.00\n\n",
+      "page_count": 1,
+      "filename": "06_vendor_alias_implied_po.pdf"
+    },
+    "line_item_matches": [
+      {
+        "invoice_item": {
+          "description": "Cisco Catalyst 9300 48-Port Switch",
+          "quantity": 1,
+          "unit_price": 2000.0,
+          "total_price": 2000.0
+        },
+        "matched_po_item": {
+          "item_id": "ITEM-102-2",
+          "description": "Cisco Catalyst 9300 48-Port Switch",
+          "quantity": 1,
+          "unit_price": 2000.0,
+          "total_price": 2000.0,
+          "billed_quantity": 0
+        },
+        "match_type": "EXACT_MATCH",
+        "similarity": 1.0,
+        "qty_billed": 1,
+        "qty_ordered": 1,
+        "unit_price_billed": 2000.0,
+        "unit_price_contracted": 2000.0,
+        "unit_price_diff": 0.0,
+        "unit_price_pct_diff": 0.0,
+        "amount_billed": 2000.0,
+        "amount_contracted": 2000.0,
+        "amount_diff": 0.0
+      }
+    ],
+    "vendor_match": {
+      "matched": true,
+      "status": "APPROVED",
+      "vendor_record": {
+        "id": "VEND-003",
+        "name": "Apex Hardware & Microelectronics",
+        "aliases": [
+          "Apex Hardware",
+          "Apex Micro",
+          "Apex Tech Solutions",
+          "Apex Microelectronics"
+        ],
+        "tax_id": "US-129384756",
+        "status": "APPROVED",
+        "payment_terms": "Net 30",
+        "email": "orders@apexmicro.com"
+      },
+      "confidence": 1.0,
+      "notes": "Resolved vendor alias 'Apex Tech Solutions' to registered legal entity 'Apex Hardware & Microelectronics'."
+    },
+    "po_match": {
+      "matched": true,
+      "method": "INFERRED_VENDOR_OPEN_PO",
+      "po_record": {
+        "po_number": "PO-2026-102",
+        "vendor_id": "VEND-003",
+        "vendor_name": "Apex Hardware & Microelectronics",
+        "issue_date": "2026-10-20",
+        "status": "OPEN",
+        "currency": "USD",
+        "total_amount": 12000.0,
+        "remaining_balance": 12000.0,
+        "line_items": [
+          {
+            "item_id": "ITEM-102-1",
+            "description": "Dell PowerEdge R760 Server Rack",
+            "quantity": 2,
+            "unit_price": 5000.0,
+            "total_price": 10000.0,
+            "billed_quantity": 0
+          },
+          {
+            "item_id": "ITEM-102-2",
+            "description": "Cisco Catalyst 9300 48-Port Switch",
+            "quantity": 1,
+            "unit_price": 2000.0,
+            "total_price": 2000.0,
+            "billed_quantity": 0
+          }
+        ]
+      },
+      "confidence": 0.85,
+      "notes": "Invoice omitted explicit PO. Successfully matched to active PO 'PO-2026-102' for vendor 'Apex Hardware & Microelectronics'."
+    },
+    "total_duration_ms": 16.5,
+    "stages": [
+      {
+        "stage_id": 1,
+        "name": "Document Ingestion & Optical Parsing",
+        "status": "COMPLETED",
+        "duration_ms": 15.7,
+        "summary": "Extracted 1 page(s) and 1 line item candidates from PDF.",
+        "data": {
+          "filename": "06_vendor_alias_implied_po.pdf",
+          "page_count": 1,
+          "raw_characters": 646
+        }
+      },
+      {
+        "stage_id": 2,
+        "name": "Entity Normalization & Structuring",
+        "status": "COMPLETED",
+        "duration_ms": 0.0,
+        "summary": "Structured Invoice #INV-ATS-771 from vendor 'Apex Tech Solutions'. Total: $2,000.00.",
+        "data": {
+          "invoice_number": "INV-ATS-771",
+          "invoice_date": "2026-11-26",
+          "due_date": "2026-12-26",
+          "po_reference": "Pending / Verbal PO",
+          "vendor_name": "Apex Tech Solutions",
+          "vendor_tax_id": "US-129384756",
+          "line_items_count": 1,
+          "subtotal": 2000.0,
+          "tax": 0.0,
+          "extra_fee": 0.0,
+          "total_due": 2000.0
+        }
+      },
+      {
+        "stage_id": 3,
+        "name": "Procurement Cross-Referencing & 3-Way Match",
+        "status": "COMPLETED",
+        "duration_ms": 0.6,
+        "summary": "Vendor match: APPROVED | PO match: INFERRED_VENDOR_OPEN_PO | Matched 1 line item(s).",
+        "data": {
+          "vendor_match": {
+            "matched": true,
+            "status": "APPROVED",
+            "vendor_record": {
+              "id": "VEND-003",
+              "name": "Apex Hardware & Microelectronics",
+              "aliases": [
+                "Apex Hardware",
+                "Apex Micro",
+                "Apex Tech Solutions",
+                "Apex Microelectronics"
+              ],
+              "tax_id": "US-129384756",
+              "status": "APPROVED",
+              "payment_terms": "Net 30",
+              "email": "orders@apexmicro.com"
+            },
+            "confidence": 1.0,
+            "notes": "Resolved vendor alias 'Apex Tech Solutions' to registered legal entity 'Apex Hardware & Microelectronics'."
+          },
+          "po_match": {
+            "matched": true,
+            "method": "INFERRED_VENDOR_OPEN_PO",
+            "po_record": {
+              "po_number": "PO-2026-102",
+              "vendor_id": "VEND-003",
+              "vendor_name": "Apex Hardware & Microelectronics",
+              "issue_date": "2026-10-20",
+              "status": "OPEN",
+              "currency": "USD",
+              "total_amount": 12000.0,
+              "remaining_balance": 12000.0,
+              "line_items": [
+                {
+                  "item_id": "ITEM-102-1",
+                  "description": "Dell PowerEdge R760 Server Rack",
+                  "quantity": 2,
+                  "unit_price": 5000.0,
+                  "total_price": 10000.0,
+                  "billed_quantity": 0
+                },
+                {
+                  "item_id": "ITEM-102-2",
+                  "description": "Cisco Catalyst 9300 48-Port Switch",
+                  "quantity": 1,
+                  "unit_price": 2000.0,
+                  "total_price": 2000.0,
+                  "billed_quantity": 0
+                }
+              ]
+            },
+            "confidence": 0.85,
+            "notes": "Invoice omitted explicit PO. Successfully matched to active PO 'PO-2026-102' for vendor 'Apex Hardware & Microelectronics'."
+          },
+          "line_item_matches": [
+            {
+              "invoice_item": {
+                "description": "Cisco Catalyst 9300 48-Port Switch",
+                "quantity": 1,
+                "unit_price": 2000.0,
+                "total_price": 2000.0
+              },
+              "matched_po_item": {
+                "item_id": "ITEM-102-2",
+                "description": "Cisco Catalyst 9300 48-Port Switch",
+                "quantity": 1,
+                "unit_price": 2000.0,
+                "total_price": 2000.0,
+                "billed_quantity": 0
+              },
+              "match_type": "EXACT_MATCH",
+              "similarity": 1.0,
+              "qty_billed": 1,
+              "qty_ordered": 1,
+              "unit_price_billed": 2000.0,
+              "unit_price_contracted": 2000.0,
+              "unit_price_diff": 0.0,
+              "unit_price_pct_diff": 0.0,
+              "amount_billed": 2000.0,
+              "amount_contracted": 2000.0,
+              "amount_diff": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "stage_id": 4,
+        "name": "Business Rules & Tolerance Evaluation",
+        "status": "COMPLETED",
+        "duration_ms": 0.1,
+        "summary": "Evaluated 5 policies. Rules status: APPROVED.",
+        "data": {
+          "rules_evaluated": [
+            {
+              "rule_id": "RULE-DUP-01",
+              "name": "Duplicate Invoice Detection",
+              "status": "PASS",
+              "severity": "INFO",
+              "detail": "No previous payments found for this invoice."
+            },
+            {
+              "rule_id": "RULE-VEND-01",
+              "name": "Vendor Registry Verification",
+              "status": "PASS",
+              "severity": "INFO",
+              "detail": "Resolved vendor alias 'Apex Tech Solutions' to registered legal entity 'Apex Hardware & Microelectronics'."
+            },
+            {
+              "rule_id": "RULE-PO-01",
+              "name": "Purchase Order Association",
+              "status": "PASS",
+              "severity": "INFO",
+              "detail": "Linked to PO 'PO-2026-102' (Status: OPEN, Remaining Budget: $12,000.00)."
+            },
+            {
+              "rule_id": "RULE-LINE-01",
+              "name": "Line Item Contract Price Matching",
+              "status": "PASS",
+              "severity": "INFO",
+              "detail": "All line items match contracted rates and quantities."
+            },
+            {
+              "rule_id": "RULE-TOL-01",
+              "name": "Price & Surcharge Tolerance Policy",
+              "status": "PASS",
+              "severity": "INFO",
+              "detail": "Invoice totals strictly conform to PO expectations."
+            }
+          ],
+          "discrepancies": []
+        }
+      },
+      {
+        "stage_id": 5,
+        "name": "Decision Synthesis & Action Routing",
+        "status": "COMPLETED",
+        "duration_ms": 0.0,
+        "summary": "Final Decision: APPROVED. Approved for payment.",
+        "data": {
+          "decision": "APPROVED",
+          "reason_code": "CLEAN_MATCH",
+          "executive_summary": "Items and prices match PO-2026-102. Vendor is approved under Net 30 terms.",
+          "recommended_action": "Approved for payment."
+        }
+      }
+    ]
+  },
+  {
+    "run_id": "RUN-20261129165822-a4c5b2",
+    "timestamp": "2026-11-29T16:58:22.998753",
+    "pdf_filename": "05_duplicate_fraud_reject.pdf",
+    "invoice_number": "INV-CS-9901",
+    "vendor_name": "CyberShield Security Consulting",
+    "po_number": "PO-2026-104",
+    "total_due": 8000.0,
+    "decision": "REJECTED",
+    "reason_code": "DUPLICATE_INVOICE",
+    "headline": "Duplicate invoice \u2014 do not pay",
+    "executive_summary": "Invoice #INV-CS-9901 was already paid on 2026-11-10 for $8,000.00.",
+    "recommended_action": "Reject this bill to prevent double payment.",
+    "discrepancies": [
+      "Invoice 'INV-CS-9901' was already paid on 2026-11-10 for $8,000.00."
+    ],
+    "rules_evaluated": [
+      {
+        "rule_id": "RULE-DUP-01",
+        "name": "Duplicate Invoice Detection",
+        "status": "FAIL",
+        "severity": "CRITICAL",
+        "detail": "Invoice 'INV-CS-9901' was already paid on 2026-11-10 for $8,000.00."
+      }
+    ],
+    "extracted_data": {
+      "invoice_number": "INV-CS-9901",
+      "invoice_date": "2026-11-27",
+      "due_date": "2027-01-11",
+      "po_reference": "PO-2026-104",
+      "vendor_name": "CyberShield Security Consulting",
+      "vendor_tax_id": "US-554433221",
+      "subtotal": 8000.0,
+      "tax": 0.0,
+      "extra_fee_label": null,
+      "extra_fee_amount": 0.0,
+      "total_due": 8000.0,
+      "line_items": [
+        {
+          "description": "Q3 Penetration Testing & Threat Assessment",
+          "quantity": 1,
+          "unit_price": 8000.0,
+          "total_price": 8000.0
+        }
+      ],
+      "raw_text": "CyberShield Security Consulting\n900 Cyber Way, Suite 100\nReston, VA 20190\nTax ID / EIN: US-554433221\nINVOICE\nInvoice #: INV-CS-9901\nDate: 2026-11-27\nPayment Due: 2027-01-11\nPO Reference: PO-2026-104\nBILL TO:\nREMIT PAYMENT TO:\nAcme Technologies Global Inc.\nAttn: Accounts Payable\n100 Innovation Way, Suite 400\nSan Francisco, CA 94107\nCyberShield Security Consulting\nACH / Wire Transfer Preferred\nterms: Net 30\nDESCRIPTION\nQTY\nUNIT PRICE\nAMOUNT\nQ3 Penetration Testing & Threat Assessment\n1\n$8,000.00\n$8,000.00\nFinal billing for Q3 Assessment. Resubmitted for urgent\nprocessing.\nSubtotal:\n$8,000.00\nTax (Estimated / Exempt):\n$0.00\nTotal Due:\n$8,000.00\n\n",
+      "page_count": 1,
+      "filename": "05_duplicate_fraud_reject.pdf"
+    },
+    "line_item_matches": [
+      {
+        "invoice_item": {
+          "description": "Q3 Penetration Testing & Threat Assessment",
+          "quantity": 1,
+          "unit_price": 8000.0,
+          "total_price": 8000.0
+        },
+        "matched_po_item": {
+          "item_id": "ITEM-104-1",
+          "description": "Q3 Penetration Testing & Threat Assessment",
+          "quantity": 1,
+          "unit_price": 8000.0,
+          "total_price": 8000.0,
+          "billed_quantity": 1
+        },
+        "match_type": "VARIANCE_DETECTED",
+        "similarity": 1.0,
+        "qty_billed": 1,
+        "qty_ordered": 1,
+        "unit_price_billed": 8000.0,
+        "unit_price_contracted": 8000.0,
+        "unit_price_diff": 0.0,
+        "unit_price_pct_diff": 0.0,
+        "amount_billed": 8000.0,
+        "amount_contracted": 8000.0,
+        "amount_diff": 0.0
+      }
+    ],
+    "vendor_match": {
+      "matched": true,
+      "status": "APPROVED",
+      "vendor_record": {
+        "id": "VEND-004",
+        "name": "CyberShield Security Consulting",
+        "aliases": [
+          "CyberShield",
+          "CyberShield Security",
+          "CyberShield LLC"
+        ],
+        "tax_id": "US-554433221",
+        "status": "APPROVED",
+        "payment_terms": "Net 45",
+        "email": "finance@cybershield-sec.com"
+      },
+      "confidence": 1.0,
+      "notes": "Vendor verified: 'CyberShield Security Consulting' (Tax ID: US-554433221)."
+    },
+    "po_match": {
+      "matched": true,
+      "method": "EXPLICIT_PO_NUMBER",
+      "po_record": {
+        "po_number": "PO-2026-104",
+        "vendor_id": "VEND-004",
+        "vendor_name": "CyberShield Security Consulting",
+        "issue_date": "2026-10-05",
+        "status": "FULFILLED",
+        "currency": "USD",
+        "total_amount": 8000.0,
+        "remaining_balance": 0.0,
+        "line_items": [
+          {
+            "item_id": "ITEM-104-1",
+            "description": "Q3 Penetration Testing & Threat Assessment",
+            "quantity": 1,
+            "unit_price": 8000.0,
+            "total_price": 8000.0,
+            "billed_quantity": 1
+          }
+        ]
+      },
+      "confidence": 1.0,
+      "notes": "Matched explicit Purchase Order 'PO-2026-104'."
+    },
+    "total_duration_ms": 15.7,
+    "stages": [
+      {
+        "stage_id": 1,
+        "name": "Document Ingestion & Optical Parsing",
+        "status": "COMPLETED",
+        "duration_ms": 14.7,
+        "summary": "Extracted 1 page(s) and 1 line item candidates from PDF.",
+        "data": {
+          "filename": "05_duplicate_fraud_reject.pdf",
+          "page_count": 1,
+          "raw_characters": 650
+        }
+      },
+      {
+        "stage_id": 2,
+        "name": "Entity Normalization & Structuring",
+        "status": "COMPLETED",
+        "duration_ms": 0.0,
+        "summary": "Structured Invoice #INV-CS-9901 from vendor 'CyberShield Security Consulting'. Total: $8,000.00.",
+        "data": {
+          "invoice_number": "INV-CS-9901",
+          "invoice_date": "2026-11-27",
+          "due_date": "2027-01-11",
+          "po_reference": "PO-2026-104",
+          "vendor_name": "CyberShield Security Consulting",
+          "vendor_tax_id": "US-554433221",
+          "line_items_count": 1,
+          "subtotal": 8000.0,
+          "tax": 0.0,
+          "extra_fee": 0.0,
+          "total_due": 8000.0
+        }
+      },
+      {
+        "stage_id": 3,
+        "name": "Procurement Cross-Referencing & 3-Way Match",
+        "status": "COMPLETED",
+        "duration_ms": 0.7,
+        "summary": "Vendor match: APPROVED | PO match: EXPLICIT_PO_NUMBER | Matched 1 line item(s).",
+        "data": {
+          "vendor_match": {
+            "matched": true,
+            "status": "APPROVED",
+            "vendor_record": {
+              "id": "VEND-004",
+              "name": "CyberShield Security Consulting",
+              "aliases": [
+                "CyberShield",
+                "CyberShield Security",
+                "CyberShield LLC"
+              ],
+              "tax_id": "US-554433221",
+              "status": "APPROVED",
+              "payment_terms": "Net 45",
+              "email": "finance@cybershield-sec.com"
+            },
+            "confidence": 1.0,
+            "notes": "Vendor verified: 'CyberShield Security Consulting' (Tax ID: US-554433221)."
+          },
+          "po_match": {
+            "matched": true,
+            "method": "EXPLICIT_PO_NUMBER",
+            "po_record": {
+              "po_number": "PO-2026-104",
+              "vendor_id": "VEND-004",
+              "vendor_name": "CyberShield Security Consulting",
+              "issue_date": "2026-10-05",
+              "status": "FULFILLED",
+              "currency": "USD",
+              "total_amount": 8000.0,
+              "remaining_balance": 0.0,
+              "line_items": [
+                {
+                  "item_id": "ITEM-104-1",
+                  "description": "Q3 Penetration Testing & Threat Assessment",
+                  "quantity": 1,
+                  "unit_price": 8000.0,
+                  "total_price": 8000.0,
+                  "billed_quantity": 1
+                }
+              ]
+            },
+            "confidence": 1.0,
+            "notes": "Matched explicit Purchase Order 'PO-2026-104'."
+          },
+          "line_item_matches": [
+            {
+              "invoice_item": {
+                "description": "Q3 Penetration Testing & Threat Assessment",
+                "quantity": 1,
+                "unit_price": 8000.0,
+                "total_price": 8000.0
+              },
+              "matched_po_item": {
+                "item_id": "ITEM-104-1",
+                "description": "Q3 Penetration Testing & Threat Assessment",
+                "quantity": 1,
+                "unit_price": 8000.0,
+                "total_price": 8000.0,
+                "billed_quantity": 1
+              },
+              "match_type": "VARIANCE_DETECTED",
+              "similarity": 1.0,
+              "qty_billed": 1,
+              "qty_ordered": 1,
+              "unit_price_billed": 8000.0,
+              "unit_price_contracted": 8000.0,
+              "unit_price_diff": 0.0,
+              "unit_price_pct_diff": 0.0,
+              "amount_billed": 8000.0,
+              "amount_contracted": 8000.0,
+              "amount_diff": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "stage_id": 4,
+        "name": "Business Rules & Tolerance Evaluation",
+        "status": "COMPLETED",
+        "duration_ms": 0.1,
+        "summary": "Evaluated 1 policies. Rules status: REJECTED.",
+        "data": {
+          "rules_evaluated": [
+            {
+              "rule_id": "RULE-DUP-01",
+              "name": "Duplicate Invoice Detection",
+              "status": "FAIL",
+              "severity": "CRITICAL",
+              "detail": "Invoice 'INV-CS-9901' was already paid on 2026-11-10 for $8,000.00."
+            }
+          ],
+          "discrepancies": [
+            "Invoice 'INV-CS-9901' was already paid on 2026-11-10 for $8,000.00."
+          ]
+        }
+      },
+      {
+        "stage_id": 5,
+        "name": "Decision Synthesis & Action Routing",
+        "status": "COMPLETED",
+        "duration_ms": 0.0,
+        "summary": "Final Decision: REJECTED. Reject this bill to prevent double payment.",
+        "data": {
+          "decision": "REJECTED",
+          "reason_code": "DUPLICATE_INVOICE",
+          "executive_summary": "Invoice #INV-CS-9901 was already paid on 2026-11-10 for $8,000.00.",
+          "recommended_action": "Reject this bill to prevent double payment."
+        }
+      }
+    ]
+  },
+  {
+    "run_id": "RUN-20261129165822-685f92",
+    "timestamp": "2026-11-29T16:58:22.961204",
+    "pdf_filename": "04_tolerance_exceeded_flag.pdf",
+    "invoice_number": "INV-OOL-892",
+    "vendor_name": "OmniOffice Logistics Inc",
+    "po_number": "PO-2026-103",
+    "total_due": 1475.0,
+    "decision": "FLAGGED_FOR_REVIEW",
+    "reason_code": "VARIANCE_FLAG",
+    "headline": "Needs review before payment",
+    "executive_summary": "Price is higher than contracted on PO-2026-103: Item 'Ergonomic Mesh Task Chairs (Charcoal) - Price Adjusted': unit price billed at $295.00 vs contracted $250.00 (+18.0%).",
+    "recommended_action": "Hold payment and request a revised invoice or credit note.",
+    "discrepancies": [
+      "Item 'Ergonomic Mesh Task Chairs (Charcoal) - Price Adjusted': unit price billed at $295.00 vs contracted $250.00 (+18.0%)",
+      "Total charges exceed contracted PO baseline by $225.00 (+18.00%)."
+    ],
+    "rules_evaluated": [
+      {
+        "rule_id": "RULE-DUP-01",
+        "name": "Duplicate Invoice Detection",
+        "status": "PASS",
+        "severity": "INFO",
+        "detail": "No previous payments found for this invoice."
+      },
+      {
+        "rule_id": "RULE-VEND-01",
+        "name": "Vendor Registry Verification",
+        "status": "PASS",
+        "severity": "INFO",
+        "detail": "Vendor verified: 'OmniOffice Logistics Inc' (Tax ID: US-882104921)."
+      },
+      {
+        "rule_id": "RULE-PO-01",
+        "name": "Purchase Order Association",
+        "status": "PASS",
+        "severity": "INFO",
+        "detail": "Linked to PO 'PO-2026-103' (Status: OPEN, Remaining Budget: $1,250.00)."
+      },
+      {
+        "rule_id": "RULE-LINE-01",
+        "name": "Line Item Contract Price Matching",
+        "status": "FAIL",
+        "severity": "MEDIUM",
+        "detail": "Item 'Ergonomic Mesh Task Chairs (Charcoal) - Price Adjusted': unit price billed at $295.00 vs contracted $250.00 (+18.0%)"
+      },
+      {
+        "rule_id": "RULE-TOL-01",
+        "name": "Price & Surcharge Tolerance Policy",
+        "status": "FAIL",
+        "severity": "HIGH",
+        "detail": "Variance of +$225.00 (+18.00%) exceeds allowable policy (max 2.0% / $25.00)."
+      }
+    ],
+    "extracted_data": {
+      "invoice_number": "INV-OOL-892",
+      "invoice_date": "2026-11-25",
+      "due_date": "2026-12-10",
+      "po_reference": "PO-2026-103",
+      "vendor_name": "OmniOffice Logistics Inc",
+      "vendor_tax_id": "US-882104921",
+      "subtotal": 1475.0,
+      "tax": 0.0,
+      "extra_fee_label": null,
+      "extra_fee_amount": 0.0,
+      "total_due": 1475.0,
+      "line_items": [
+        {
+          "description": "Ergonomic Mesh Task Chairs (Charcoal) - Price Adjusted",
+          "quantity": 5,
+          "unit_price": 295.0,
+          "total_price": 1475.0
+        }
+      ],
+      "raw_text": "OmniOffice Logistics Inc\n742 Logistics Blvd\nChicago, IL 60607\nTax ID / EIN: US-882104921\nINVOICE\nInvoice #: INV-OOL-892\nDate: 2026-11-25\nPayment Due: 2026-12-10\nPO Reference: PO-2026-103\nBILL TO:\nREMIT PAYMENT TO:\nAcme Technologies Global Inc.\nAttn: Accounts Payable\n100 Innovation Way, Suite 400\nSan Francisco, CA 94107\nOmniOffice Logistics Inc\nACH / Wire Transfer Preferred\nterms: Net 30\nDESCRIPTION\nQTY\nUNIT PRICE\nAMOUNT\nErgonomic Mesh Task Chairs (Charcoal) - Price Adjusted\n5\n$295.00\n$1,475.00\nNote: Supplier price increase effective Q4. Unit cost raised from\n$250 to $295.\nSubtotal:\n$1,475.00\nTax (Estimated / Exempt):\n$0.00\nTotal Due:\n$1,475.00\n\n",
+      "page_count": 1,
+      "filename": "04_tolerance_exceeded_flag.pdf"
+    },
+    "line_item_matches": [
+      {
+        "invoice_item": {
+          "description": "Ergonomic Mesh Task Chairs (Charcoal) - Price Adjusted",
+          "quantity": 5,
+          "unit_price": 295.0,
+          "total_price": 1475.0
+        },
+        "matched_po_item": {
+          "item_id": "ITEM-103-1",
+          "description": "Ergonomic Mesh Task Chairs (Charcoal)",
+          "quantity": 5,
+          "unit_price": 250.0,
+          "total_price": 1250.0,
+          "billed_quantity": 0
+        },
+        "match_type": "VARIANCE_DETECTED",
+        "similarity": 0.81,
+        "qty_billed": 5,
+        "qty_ordered": 5,
+        "unit_price_billed": 295.0,
+        "unit_price_contracted": 250.0,
+        "unit_price_diff": 45.0,
+        "unit_price_pct_diff": 18.0,
+        "amount_billed": 1475.0,
+        "amount_contracted": 1250.0,
+        "amount_diff": 225.0
+      }
+    ],
+    "vendor_match": {
+      "matched": true,
+      "status": "APPROVED",
+      "vendor_record": {
+        "id": "VEND-002",
+        "name": "OmniOffice Logistics Inc",
+        "aliases": [
+          "OmniOffice",
+          "OmniOffice Logistics",
+          "Omni Office Supplies"
+        ],
+        "tax_id": "US-882104921",
+        "status": "APPROVED",
+        "payment_terms": "Net 15",
+        "email": "ap@omnioffice.com"
+      },
+      "confidence": 1.0,
+      "notes": "Vendor verified: 'OmniOffice Logistics Inc' (Tax ID: US-882104921)."
+    },
+    "po_match": {
+      "matched": true,
+      "method": "EXPLICIT_PO_NUMBER",
+      "po_record": {
+        "po_number": "PO-2026-103",
+        "vendor_id": "VEND-002",
+        "vendor_name": "OmniOffice Logistics Inc",
+        "issue_date": "2026-11-01",
+        "status": "OPEN",
+        "currency": "USD",
+        "total_amount": 1250.0,
+        "remaining_balance": 1250.0,
+        "line_items": [
+          {
+            "item_id": "ITEM-103-1",
+            "description": "Ergonomic Mesh Task Chairs (Charcoal)",
+            "quantity": 5,
+            "unit_price": 250.0,
+            "total_price": 1250.0,
+            "billed_quantity": 0
+          }
+        ]
+      },
+      "confidence": 1.0,
+      "notes": "Matched explicit Purchase Order 'PO-2026-103'."
+    },
+    "total_duration_ms": 17.6,
+    "stages": [
+      {
+        "stage_id": 1,
+        "name": "Document Ingestion & Optical Parsing",
+        "status": "COMPLETED",
+        "duration_ms": 17.0,
+        "summary": "Extracted 1 page(s) and 1 line item candidates from PDF.",
+        "data": {
+          "filename": "04_tolerance_exceeded_flag.pdf",
+          "page_count": 1,
+          "raw_characters": 653
+        }
+      },
+      {
+        "stage_id": 2,
+        "name": "Entity Normalization & Structuring",
+        "status": "COMPLETED",
+        "duration_ms": 0.0,
+        "summary": "Structured Invoice #INV-OOL-892 from vendor 'OmniOffice Logistics Inc'. Total: $1,475.00.",
+        "data": {
+          "invoice_number": "INV-OOL-892",
+          "invoice_date": "2026-11-25",
+          "due_date": "2026-12-10",
+          "po_reference": "PO-2026-103",
+          "vendor_name": "OmniOffice Logistics Inc",
+          "vendor_tax_id": "US-882104921",
+          "line_items_count": 1,
+          "subtotal": 1475.0,
+          "tax": 0.0,
+          "extra_fee": 0.0,
+          "total_due": 1475.0
+        }
+      },
+      {
+        "stage_id": 3,
+        "name": "Procurement Cross-Referencing & 3-Way Match",
+        "status": "COMPLETED",
+        "duration_ms": 0.3,
+        "summary": "Vendor match: APPROVED | PO match: EXPLICIT_PO_NUMBER | Matched 1 line item(s).",
+        "data": {
+          "vendor_match": {
+            "matched": true,
+            "status": "APPROVED",
+            "vendor_record": {
+              "id": "VEND-002",
+              "name": "OmniOffice Logistics Inc",
+              "aliases": [
+                "OmniOffice",
+                "OmniOffice Logistics",
+                "Omni Office Supplies"
+              ],
+              "tax_id": "US-882104921",
+              "status": "APPROVED",
+              "payment_terms": "Net 15",
+              "email": "ap@omnioffice.com"
+            },
+            "confidence": 1.0,
+            "notes": "Vendor verified: 'OmniOffice Logistics Inc' (Tax ID: US-882104921)."
+          },
+          "po_match": {
+            "matched": true,
+            "method": "EXPLICIT_PO_NUMBER",
+            "po_record": {
+              "po_number": "PO-2026-103",
+              "vendor_id": "VEND-002",
+              "vendor_name": "OmniOffice Logistics Inc",
+              "issue_date": "2026-11-01",
+              "status": "OPEN",
+              "currency": "USD",
+              "total_amount": 1250.0,
+              "remaining_balance": 1250.0,
+              "line_items": [
+                {
+                  "item_id": "ITEM-103-1",
+                  "description": "Ergonomic Mesh Task Chairs (Charcoal)",
+                  "quantity": 5,
+                  "unit_price": 250.0,
+                  "total_price": 1250.0,
+                  "billed_quantity": 0
+                }
+              ]
+            },
+            "confidence": 1.0,
+            "notes": "Matched explicit Purchase Order 'PO-2026-103'."
+          },
+          "line_item_matches": [
+            {
+              "invoice_item": {
+                "description": "Ergonomic Mesh Task Chairs (Charcoal) - Price Adjusted",
+                "quantity": 5,
+                "unit_price": 295.0,
+                "total_price": 1475.0
+              },
+              "matched_po_item": {
+                "item_id": "ITEM-103-1",
+                "description": "Ergonomic Mesh Task Chairs (Charcoal)",
+                "quantity": 5,
+                "unit_price": 250.0,
+                "total_price": 1250.0,
+                "billed_quantity": 0
+              },
+              "match_type": "VARIANCE_DETECTED",
+              "similarity": 0.81,
+              "qty_billed": 5,
+              "qty_ordered": 5,
+              "unit_price_billed": 295.0,
+              "unit_price_contracted": 250.0,
+              "unit_price_diff": 45.0,
+              "unit_price_pct_diff": 18.0,
+              "amount_billed": 1475.0,
+              "amount_contracted": 1250.0,
+              "amount_diff": 225.0
+            }
+          ]
+        }
+      },
+      {
+        "stage_id": 4,
+        "name": "Business Rules & Tolerance Evaluation",
+        "status": "COMPLETED",
+        "duration_ms": 0.1,
+        "summary": "Evaluated 5 policies. Rules status: FLAGGED_FOR_REVIEW.",
+        "data": {
+          "rules_evaluated": [
+            {
+              "rule_id": "RULE-DUP-01",
+              "name": "Duplicate Invoice Detection",
+              "status": "PASS",
+              "severity": "INFO",
+              "detail": "No previous payments found for this invoice."
+            },
+            {
+              "rule_id": "RULE-VEND-01",
+              "name": "Vendor Registry Verification",
+              "status": "PASS",
+              "severity": "INFO",
+              "detail": "Vendor verified: 'OmniOffice Logistics Inc' (Tax ID: US-882104921)."
+            },
+            {
+              "rule_id": "RULE-PO-01",
+              "name": "Purchase Order Association",
+              "status": "PASS",
+              "severity": "INFO",
+              "detail": "Linked to PO 'PO-2026-103' (Status: OPEN, Remaining Budget: $1,250.00)."
+            },
+            {
+              "rule_id": "RULE-LINE-01",
+              "name": "Line Item Contract Price Matching",
+              "status": "FAIL",
+              "severity": "MEDIUM",
+              "detail": "Item 'Ergonomic Mesh Task Chairs (Charcoal) - Price Adjusted': unit price billed at $295.00 vs contracted $250.00 (+18.0%)"
+            },
+            {
+              "rule_id": "RULE-TOL-01",
+              "name": "Price & Surcharge Tolerance Policy",
+              "status": "FAIL",
+              "severity": "HIGH",
+              "detail": "Variance of +$225.00 (+18.00%) exceeds allowable policy (max 2.0% / $25.00)."
+            }
+          ],
+          "discrepancies": [
+            "Item 'Ergonomic Mesh Task Chairs (Charcoal) - Price Adjusted': unit price billed at $295.00 vs contracted $250.00 (+18.0%)",
+            "Total charges exceed contracted PO baseline by $225.00 (+18.00%)."
+          ]
+        }
+      },
+      {
+        "stage_id": 5,
+        "name": "Decision Synthesis & Action Routing",
+        "status": "COMPLETED",
+        "duration_ms": 0.0,
+        "summary": "Final Decision: FLAGGED_FOR_REVIEW. Hold payment and request a revised invoice or credit note.",
+        "data": {
+          "decision": "FLAGGED_FOR_REVIEW",
+          "reason_code": "VARIANCE_FLAG",
+          "executive_summary": "Price is higher than contracted on PO-2026-103: Item 'Ergonomic Mesh Task Chairs (Charcoal) - Price Adjusted': unit price billed at $295.00 vs contracted $250.00 (+18.0%).",
+          "recommended_action": "Hold payment and request a revised invoice or credit note."
+        }
+      }
+    ]
+  },
+  {
+    "run_id": "RUN-20261129165822-143177",
+    "timestamp": "2026-11-29T16:58:22.926594",
+    "pdf_filename": "03_tolerance_warning.pdf",
+    "invoice_number": "INV-OOL-891",
+    "vendor_name": "OmniOffice Logistics Inc",
+    "po_number": "PO-2026-103",
+    "total_due": 1262.5,
+    "decision": "APPROVED",
+    "reason_code": "CLEAN_MATCH",
+    "headline": "Approved with minor fee",
+    "executive_summary": "Items match PO-2026-103. Added a small $12.50 fee (+1.0%), which is within our allowed limit.",
+    "recommended_action": "Safe to pay.",
+    "discrepancies": [],
+    "rules_evaluated": [
+      {
+        "rule_id": "RULE-DUP-01",
+        "name": "Duplicate Invoice Detection",
+        "status": "PASS",
+        "severity": "INFO",
+        "detail": "No previous payments found for this invoice."
+      },
+      {
+        "rule_id": "RULE-VEND-01",
+        "name": "Vendor Registry Verification",
+        "status": "PASS",
+        "severity": "INFO",
+        "detail": "Vendor verified: 'OmniOffice Logistics Inc' (Tax ID: US-882104921)."
+      },
+      {
+        "rule_id": "RULE-PO-01",
+        "name": "Purchase Order Association",
+        "status": "PASS",
+        "severity": "INFO",
+        "detail": "Linked to PO 'PO-2026-103' (Status: OPEN, Remaining Budget: $1,250.00)."
+      },
+      {
+        "rule_id": "RULE-LINE-01",
+        "name": "Line Item Contract Price Matching",
+        "status": "PASS",
+        "severity": "INFO",
+        "detail": "All line items match contracted rates and quantities."
+      },
+      {
+        "rule_id": "RULE-TOL-01",
+        "name": "Price & Surcharge Tolerance Policy",
+        "status": "PASS_WITH_WARNING",
+        "severity": "LOW",
+        "detail": "Variance of +$12.50 (+1.00%) is within company tolerance policy (<= 2.0% / $25.00)."
+      }
+    ],
+    "extracted_data": {
+      "invoice_number": "INV-OOL-891",
+      "invoice_date": "2026-11-24",
+      "due_date": "2026-12-09",
+      "po_reference": "PO-2026-103",
+      "vendor_name": "OmniOffice Logistics Inc",
+      "vendor_tax_id": "US-882104921",
+      "subtotal": 1250.0,
+      "tax": 0.0,
+      "extra_fee_label": "Fuel & Logistics Surcharge",
+      "extra_fee_amount": 12.5,
+      "total_due": 1262.5,
+      "line_items": [
+        {
+          "description": "Ergonomic Mesh Task Chairs (Charcoal)",
+          "quantity": 5,
+          "unit_price": 250.0,
+          "total_price": 1250.0
+        }
+      ],
+      "raw_text": "OmniOffice Logistics Inc\n742 Logistics Blvd\nChicago, IL 60607\nTax ID / EIN: US-882104921\nINVOICE\nInvoice #: INV-OOL-891\nDate: 2026-11-24\nPayment Due: 2026-12-09\nPO Reference: PO-2026-103\nBILL TO:\nREMIT PAYMENT TO:\nAcme Technologies Global Inc.\nAttn: Accounts Payable\n100 Innovation Way, Suite 400\nSan Francisco, CA 94107\nOmniOffice Logistics Inc\nACH / Wire Transfer Preferred\nterms: Net 30\nDESCRIPTION\nQTY\nUNIT PRICE\nAMOUNT\nErgonomic Mesh Task Chairs (Charcoal)\n5\n$250.00\n$1,250.00\nFreight surcharge adjusted for regional fuel index. Authorized\nper Master Services Agreement.\nSubtotal:\n$1,250.00\nFuel & Logistics Surcharge:\n$12.50\nTax (Estimated / Exempt):\n$0.00\nTotal Due:\n$1,262.50\n\n",
+      "page_count": 1,
+      "filename": "03_tolerance_warning.pdf"
+    },
+    "line_item_matches": [
+      {
+        "invoice_item": {
+          "description": "Ergonomic Mesh Task Chairs (Charcoal)",
+          "quantity": 5,
+          "unit_price": 250.0,
+          "total_price": 1250.0
+        },
+        "matched_po_item": {
+          "item_id": "ITEM-103-1",
+          "description": "Ergonomic Mesh Task Chairs (Charcoal)",
+          "quantity": 5,
+          "unit_price": 250.0,
+          "total_price": 1250.0,
+          "billed_quantity": 0
+        },
+        "match_type": "EXACT_MATCH",
+        "similarity": 1.0,
+        "qty_billed": 5,
+        "qty_ordered": 5,
+        "unit_price_billed": 250.0,
+        "unit_price_contracted": 250.0,
+        "unit_price_diff": 0.0,
+        "unit_price_pct_diff": 0.0,
+        "amount_billed": 1250.0,
+        "amount_contracted": 1250.0,
+        "amount_diff": 0.0
+      }
+    ],
+    "vendor_match": {
+      "matched": true,
+      "status": "APPROVED",
+      "vendor_record": {
+        "id": "VEND-002",
+        "name": "OmniOffice Logistics Inc",
+        "aliases": [
+          "OmniOffice",
+          "OmniOffice Logistics",
+          "Omni Office Supplies"
+        ],
+        "tax_id": "US-882104921",
+        "status": "APPROVED",
+        "payment_terms": "Net 15",
+        "email": "ap@omnioffice.com"
+      },
+      "confidence": 1.0,
+      "notes": "Vendor verified: 'OmniOffice Logistics Inc' (Tax ID: US-882104921)."
+    },
+    "po_match": {
+      "matched": true,
+      "method": "EXPLICIT_PO_NUMBER",
+      "po_record": {
+        "po_number": "PO-2026-103",
+        "vendor_id": "VEND-002",
+        "vendor_name": "OmniOffice Logistics Inc",
+        "issue_date": "2026-11-01",
+        "status": "OPEN",
+        "currency": "USD",
+        "total_amount": 1250.0,
+        "remaining_balance": 1250.0,
+        "line_items": [
+          {
+            "item_id": "ITEM-103-1",
+            "description": "Ergonomic Mesh Task Chairs (Charcoal)",
+            "quantity": 5,
+            "unit_price": 250.0,
+            "total_price": 1250.0,
+            "billed_quantity": 0
+          }
+        ]
+      },
+      "confidence": 1.0,
+      "notes": "Matched explicit Purchase Order 'PO-2026-103'."
+    },
+    "total_duration_ms": 16.1,
+    "stages": [
+      {
+        "stage_id": 1,
+        "name": "Document Ingestion & Optical Parsing",
+        "status": "COMPLETED",
+        "duration_ms": 15.6,
+        "summary": "Extracted 1 page(s) and 1 line item candidates from PDF.",
+        "data": {
+          "filename": "03_tolerance_warning.pdf",
+          "page_count": 1,
+          "raw_characters": 685
+        }
+      },
+      {
+        "stage_id": 2,
+        "name": "Entity Normalization & Structuring",
+        "status": "COMPLETED",
+        "duration_ms": 0.0,
+        "summary": "Structured Invoice #INV-OOL-891 from vendor 'OmniOffice Logistics Inc'. Total: $1,262.50.",
+        "data": {
+          "invoice_number": "INV-OOL-891",
+          "invoice_date": "2026-11-24",
+          "due_date": "2026-12-09",
+          "po_reference": "PO-2026-103",
+          "vendor_name": "OmniOffice Logistics Inc",
+          "vendor_tax_id": "US-882104921",
+          "line_items_count": 1,
+          "subtotal": 1250.0,
+          "tax": 0.0,
+          "extra_fee": 12.5,
+          "total_due": 1262.5
+        }
+      },
+      {
+        "stage_id": 3,
+        "name": "Procurement Cross-Referencing & 3-Way Match",
+        "status": "COMPLETED",
+        "duration_ms": 0.3,
+        "summary": "Vendor match: APPROVED | PO match: EXPLICIT_PO_NUMBER | Matched 1 line item(s).",
+        "data": {
+          "vendor_match": {
+            "matched": true,
+            "status": "APPROVED",
+            "vendor_record": {
+              "id": "VEND-002",
+              "name": "OmniOffice Logistics Inc",
+              "aliases": [
+                "OmniOffice",
+                "OmniOffice Logistics",
+                "Omni Office Supplies"
+              ],
+              "tax_id": "US-882104921",
+              "status": "APPROVED",
+              "payment_terms": "Net 15",
+              "email": "ap@omnioffice.com"
+            },
+            "confidence": 1.0,
+            "notes": "Vendor verified: 'OmniOffice Logistics Inc' (Tax ID: US-882104921)."
+          },
+          "po_match": {
+            "matched": true,
+            "method": "EXPLICIT_PO_NUMBER",
+            "po_record": {
+              "po_number": "PO-2026-103",
+              "vendor_id": "VEND-002",
+              "vendor_name": "OmniOffice Logistics Inc",
+              "issue_date": "2026-11-01",
+              "status": "OPEN",
+              "currency": "USD",
+              "total_amount": 1250.0,
+              "remaining_balance": 1250.0,
+              "line_items": [
+                {
+                  "item_id": "ITEM-103-1",
+                  "description": "Ergonomic Mesh Task Chairs (Charcoal)",
+                  "quantity": 5,
+                  "unit_price": 250.0,
+                  "total_price": 1250.0,
+                  "billed_quantity": 0
+                }
+              ]
+            },
+            "confidence": 1.0,
+            "notes": "Matched explicit Purchase Order 'PO-2026-103'."
+          },
+          "line_item_matches": [
+            {
+              "invoice_item": {
+                "description": "Ergonomic Mesh Task Chairs (Charcoal)",
+                "quantity": 5,
+                "unit_price": 250.0,
+                "total_price": 1250.0
+              },
+              "matched_po_item": {
+                "item_id": "ITEM-103-1",
+                "description": "Ergonomic Mesh Task Chairs (Charcoal)",
+                "quantity": 5,
+                "unit_price": 250.0,
+                "total_price": 1250.0,
+                "billed_quantity": 0
+              },
+              "match_type": "EXACT_MATCH",
+              "similarity": 1.0,
+              "qty_billed": 5,
+              "qty_ordered": 5,
+              "unit_price_billed": 250.0,
+              "unit_price_contracted": 250.0,
+              "unit_price_diff": 0.0,
+              "unit_price_pct_diff": 0.0,
+              "amount_billed": 1250.0,
+              "amount_contracted": 1250.0,
+              "amount_diff": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "stage_id": 4,
+        "name": "Business Rules & Tolerance Evaluation",
+        "status": "COMPLETED",
+        "duration_ms": 0.1,
+        "summary": "Evaluated 5 policies. Rules status: APPROVED.",
+        "data": {
+          "rules_evaluated": [
+            {
+              "rule_id": "RULE-DUP-01",
+              "name": "Duplicate Invoice Detection",
+              "status": "PASS",
+              "severity": "INFO",
+              "detail": "No previous payments found for this invoice."
+            },
+            {
+              "rule_id": "RULE-VEND-01",
+              "name": "Vendor Registry Verification",
+              "status": "PASS",
+              "severity": "INFO",
+              "detail": "Vendor verified: 'OmniOffice Logistics Inc' (Tax ID: US-882104921)."
+            },
+            {
+              "rule_id": "RULE-PO-01",
+              "name": "Purchase Order Association",
+              "status": "PASS",
+              "severity": "INFO",
+              "detail": "Linked to PO 'PO-2026-103' (Status: OPEN, Remaining Budget: $1,250.00)."
+            },
+            {
+              "rule_id": "RULE-LINE-01",
+              "name": "Line Item Contract Price Matching",
+              "status": "PASS",
+              "severity": "INFO",
+              "detail": "All line items match contracted rates and quantities."
+            },
+            {
+              "rule_id": "RULE-TOL-01",
+              "name": "Price & Surcharge Tolerance Policy",
+              "status": "PASS_WITH_WARNING",
+              "severity": "LOW",
+              "detail": "Variance of +$12.50 (+1.00%) is within company tolerance policy (<= 2.0% / $25.00)."
+            }
+          ],
+          "discrepancies": []
+        }
+      },
+      {
+        "stage_id": 5,
+        "name": "Decision Synthesis & Action Routing",
+        "status": "COMPLETED",
+        "duration_ms": 0.0,
+        "summary": "Final Decision: APPROVED. Safe to pay.",
+        "data": {
+          "decision": "APPROVED",
+          "reason_code": "CLEAN_MATCH",
+          "executive_summary": "Items match PO-2026-103. Added a small $12.50 fee (+1.0%), which is within our allowed limit.",
+          "recommended_action": "Safe to pay."
+        }
+      }
+    ]
+  },
+  {
+    "run_id": "RUN-20261129165822-2a8499",
+    "timestamp": "2026-11-29T16:58:22.894415",
+    "pdf_filename": "02_split_po_partial.pdf",
+    "invoice_number": "INV-AH-4401",
+    "vendor_name": "Apex Hardware & Microelectronics",
+    "po_number": "PO-2026-102",
+    "total_due": 5000.0,
+    "decision": "APPROVED",
+    "reason_code": "CLEAN_MATCH",
+    "headline": "Ready to pay",
+    "executive_summary": "Items and prices match PO-2026-102. Vendor is approved under Net 30 terms.",
+    "recommended_action": "Approved for payment.",
+    "discrepancies": [],
+    "rules_evaluated": [
+      {
+        "rule_id": "RULE-DUP-01",
+        "name": "Duplicate Invoice Detection",
+        "status": "PASS",
+        "severity": "INFO",
+        "detail": "No previous payments found for this invoice."
+      },
+      {
+        "rule_id": "RULE-VEND-01",
+        "name": "Vendor Registry Verification",
+        "status": "PASS",
+        "severity": "INFO",
+        "detail": "Vendor verified: 'Apex Hardware & Microelectronics' (Tax ID: US-129384756)."
+      },
+      {
+        "rule_id": "RULE-PO-01",
+        "name": "Purchase Order Association",
+        "status": "PASS",
+        "severity": "INFO",
+        "detail": "Linked to PO 'PO-2026-102' (Status: OPEN, Remaining Budget: $12,000.00)."
+      },
+      {
+        "rule_id": "RULE-LINE-01",
+        "name": "Line Item Contract Price Matching",
+        "status": "PASS",
+        "severity": "INFO",
+        "detail": "All line items match contracted rates and quantities."
+      },
+      {
+        "rule_id": "RULE-TOL-01",
+        "name": "Price & Surcharge Tolerance Policy",
+        "status": "PASS",
+        "severity": "INFO",
+        "detail": "Invoice totals strictly conform to PO expectations."
+      }
+    ],
+    "extracted_data": {
+      "invoice_number": "INV-AH-4401",
+      "invoice_date": "2026-11-22",
+      "due_date": "2026-12-22",
+      "po_reference": "PO-2026-102",
+      "vendor_name": "Apex Hardware & Microelectronics",
+      "vendor_tax_id": "US-129384756",
+      "subtotal": 5000.0,
+      "tax": 0.0,
+      "extra_fee_label": null,
+      "extra_fee_amount": 0.0,
+      "total_due": 5000.0,
+      "line_items": [
+        {
+          "description": "Dell PowerEdge R760 Server Rack (Partial Shipment - Batch 1 of 2)",
+          "quantity": 1,
+          "unit_price": 5000.0,
+          "total_price": 5000.0
+        }
+      ],
+      "raw_text": "Apex Hardware & Microelectronics\n1200 Silicon Ave\nSan Jose, CA 95134\nTax ID / EIN: US-129384756\nINVOICE\nInvoice #: INV-AH-4401\nDate: 2026-11-22\nPayment Due: 2026-12-22\nPO Reference: PO-2026-102\nBILL TO:\nREMIT PAYMENT TO:\nAcme Technologies Global Inc.\nAttn: Accounts Payable\n100 Innovation Way, Suite 400\nSan Francisco, CA 94107\nApex Hardware & Microelectronics\nACH / Wire Transfer Preferred\nterms: Net 30\nDESCRIPTION\nQTY\nUNIT PRICE\nAMOUNT\nDell PowerEdge R760 Server Rack (Partial Shipment - Batch 1 of 2)\n1\n$5,000.00\n$5,000.00\nPartial delivery against PO-2026-102. Remaining 1 server and 1\nswitch to follow in Batch 2.\nSubtotal:\n$5,000.00\nTax (Estimated / Exempt):\n$0.00\nTotal Due:\n$5,000.00\n\n",
+      "page_count": 1,
+      "filename": "02_split_po_partial.pdf"
+    },
+    "line_item_matches": [
+      {
+        "invoice_item": {
+          "description": "Dell PowerEdge R760 Server Rack (Partial Shipment - Batch 1 of 2)",
+          "quantity": 1,
+          "unit_price": 5000.0,
+          "total_price": 5000.0
+        },
+        "matched_po_item": {
+          "item_id": "ITEM-102-1",
+          "description": "Dell PowerEdge R760 Server Rack",
+          "quantity": 2,
+          "unit_price": 5000.0,
+          "total_price": 10000.0,
+          "billed_quantity": 0
+        },
+        "match_type": "EXACT_MATCH",
+        "similarity": 0.65,
+        "qty_billed": 1,
+        "qty_ordered": 2,
+        "unit_price_billed": 5000.0,
+        "unit_price_contracted": 5000.0,
+        "unit_price_diff": 0.0,
+        "unit_price_pct_diff": 0.0,
+        "amount_billed": 5000.0,
+        "amount_contracted": 5000.0,
+        "amount_diff": 0.0
+      }
+    ],
+    "vendor_match": {
+      "matched": true,
+      "status": "APPROVED",
+      "vendor_record": {
+        "id": "VEND-003",
+        "name": "Apex Hardware & Microelectronics",
+        "aliases": [
+          "Apex Hardware",
+          "Apex Micro",
+          "Apex Tech Solutions",
+          "Apex Microelectronics"
+        ],
+        "tax_id": "US-129384756",
+        "status": "APPROVED",
+        "payment_terms": "Net 30",
+        "email": "orders@apexmicro.com"
+      },
+      "confidence": 1.0,
+      "notes": "Vendor verified: 'Apex Hardware & Microelectronics' (Tax ID: US-129384756)."
+    },
+    "po_match": {
+      "matched": true,
+      "method": "EXPLICIT_PO_NUMBER",
+      "po_record": {
+        "po_number": "PO-2026-102",
+        "vendor_id": "VEND-003",
+        "vendor_name": "Apex Hardware & Microelectronics",
+        "issue_date": "2026-10-20",
+        "status": "OPEN",
+        "currency": "USD",
+        "total_amount": 12000.0,
+        "remaining_balance": 12000.0,
+        "line_items": [
+          {
+            "item_id": "ITEM-102-1",
+            "description": "Dell PowerEdge R760 Server Rack",
+            "quantity": 2,
+            "unit_price": 5000.0,
+            "total_price": 10000.0,
+            "billed_quantity": 0
+          },
+          {
+            "item_id": "ITEM-102-2",
+            "description": "Cisco Catalyst 9300 48-Port Switch",
+            "quantity": 1,
+            "unit_price": 2000.0,
+            "total_price": 2000.0,
+            "billed_quantity": 0
+          }
+        ]
+      },
+      "confidence": 1.0,
+      "notes": "Matched explicit Purchase Order 'PO-2026-102'."
+    },
+    "total_duration_ms": 16.8,
+    "stages": [
+      {
+        "stage_id": 1,
+        "name": "Document Ingestion & Optical Parsing",
+        "status": "COMPLETED",
+        "duration_ms": 15.8,
+        "summary": "Extracted 1 page(s) and 1 line item candidates from PDF.",
+        "data": {
+          "filename": "02_split_po_partial.pdf",
+          "page_count": 1,
+          "raw_characters": 693
+        }
+      },
+      {
+        "stage_id": 2,
+        "name": "Entity Normalization & Structuring",
+        "status": "COMPLETED",
+        "duration_ms": 0.0,
+        "summary": "Structured Invoice #INV-AH-4401 from vendor 'Apex Hardware & Microelectronics'. Total: $5,000.00.",
+        "data": {
+          "invoice_number": "INV-AH-4401",
+          "invoice_date": "2026-11-22",
+          "due_date": "2026-12-22",
+          "po_reference": "PO-2026-102",
+          "vendor_name": "Apex Hardware & Microelectronics",
+          "vendor_tax_id": "US-129384756",
+          "line_items_count": 1,
+          "subtotal": 5000.0,
+          "tax": 0.0,
+          "extra_fee": 0.0,
+          "total_due": 5000.0
+        }
+      },
+      {
+        "stage_id": 3,
+        "name": "Procurement Cross-Referencing & 3-Way Match",
+        "status": "COMPLETED",
+        "duration_ms": 0.8,
+        "summary": "Vendor match: APPROVED | PO match: EXPLICIT_PO_NUMBER | Matched 1 line item(s).",
+        "data": {
+          "vendor_match": {
+            "matched": true,
+            "status": "APPROVED",
+            "vendor_record": {
+              "id": "VEND-003",
+              "name": "Apex Hardware & Microelectronics",
+              "aliases": [
+                "Apex Hardware",
+                "Apex Micro",
+                "Apex Tech Solutions",
+                "Apex Microelectronics"
+              ],
+              "tax_id": "US-129384756",
+              "status": "APPROVED",
+              "payment_terms": "Net 30",
+              "email": "orders@apexmicro.com"
+            },
+            "confidence": 1.0,
+            "notes": "Vendor verified: 'Apex Hardware & Microelectronics' (Tax ID: US-129384756)."
+          },
+          "po_match": {
+            "matched": true,
+            "method": "EXPLICIT_PO_NUMBER",
+            "po_record": {
+              "po_number": "PO-2026-102",
+              "vendor_id": "VEND-003",
+              "vendor_name": "Apex Hardware & Microelectronics",
+              "issue_date": "2026-10-20",
+              "status": "OPEN",
+              "currency": "USD",
+              "total_amount": 12000.0,
+              "remaining_balance": 12000.0,
+              "line_items": [
+                {
+                  "item_id": "ITEM-102-1",
+                  "description": "Dell PowerEdge R760 Server Rack",
+                  "quantity": 2,
+                  "unit_price": 5000.0,
+                  "total_price": 10000.0,
+                  "billed_quantity": 0
+                },
+                {
+                  "item_id": "ITEM-102-2",
+                  "description": "Cisco Catalyst 9300 48-Port Switch",
+                  "quantity": 1,
+                  "unit_price": 2000.0,
+                  "total_price": 2000.0,
+                  "billed_quantity": 0
+                }
+              ]
+            },
+            "confidence": 1.0,
+            "notes": "Matched explicit Purchase Order 'PO-2026-102'."
+          },
+          "line_item_matches": [
+            {
+              "invoice_item": {
+                "description": "Dell PowerEdge R760 Server Rack (Partial Shipment - Batch 1 of 2)",
+                "quantity": 1,
+                "unit_price": 5000.0,
+                "total_price": 5000.0
+              },
+              "matched_po_item": {
+                "item_id": "ITEM-102-1",
+                "description": "Dell PowerEdge R760 Server Rack",
+                "quantity": 2,
+                "unit_price": 5000.0,
+                "total_price": 10000.0,
+                "billed_quantity": 0
+              },
+              "match_type": "EXACT_MATCH",
+              "similarity": 0.65,
+              "qty_billed": 1,
+              "qty_ordered": 2,
+              "unit_price_billed": 5000.0,
+              "unit_price_contracted": 5000.0,
+              "unit_price_diff": 0.0,
+              "unit_price_pct_diff": 0.0,
+              "amount_billed": 5000.0,
+              "amount_contracted": 5000.0,
+              "amount_diff": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "stage_id": 4,
+        "name": "Business Rules & Tolerance Evaluation",
+        "status": "COMPLETED",
+        "duration_ms": 0.1,
+        "summary": "Evaluated 5 policies. Rules status: APPROVED.",
+        "data": {
+          "rules_evaluated": [
+            {
+              "rule_id": "RULE-DUP-01",
+              "name": "Duplicate Invoice Detection",
+              "status": "PASS",
+              "severity": "INFO",
+              "detail": "No previous payments found for this invoice."
+            },
+            {
+              "rule_id": "RULE-VEND-01",
+              "name": "Vendor Registry Verification",
+              "status": "PASS",
+              "severity": "INFO",
+              "detail": "Vendor verified: 'Apex Hardware & Microelectronics' (Tax ID: US-129384756)."
+            },
+            {
+              "rule_id": "RULE-PO-01",
+              "name": "Purchase Order Association",
+              "status": "PASS",
+              "severity": "INFO",
+              "detail": "Linked to PO 'PO-2026-102' (Status: OPEN, Remaining Budget: $12,000.00)."
+            },
+            {
+              "rule_id": "RULE-LINE-01",
+              "name": "Line Item Contract Price Matching",
+              "status": "PASS",
+              "severity": "INFO",
+              "detail": "All line items match contracted rates and quantities."
+            },
+            {
+              "rule_id": "RULE-TOL-01",
+              "name": "Price & Surcharge Tolerance Policy",
+              "status": "PASS",
+              "severity": "INFO",
+              "detail": "Invoice totals strictly conform to PO expectations."
+            }
+          ],
+          "discrepancies": []
+        }
+      },
+      {
+        "stage_id": 5,
+        "name": "Decision Synthesis & Action Routing",
+        "status": "COMPLETED",
+        "duration_ms": 0.0,
+        "summary": "Final Decision: APPROVED. Approved for payment.",
+        "data": {
+          "decision": "APPROVED",
+          "reason_code": "CLEAN_MATCH",
+          "executive_summary": "Items and prices match PO-2026-102. Vendor is approved under Net 30 terms.",
+          "recommended_action": "Approved for payment."
+        }
+      }
+    ]
+  },
+  {
+    "run_id": "RUN-20261129165822-2bc6e9",
+    "timestamp": "2026-11-29T16:58:22.862301",
+    "pdf_filename": "01_happy_path_clean.pdf",
+    "invoice_number": "INV-CS-10492",
+    "vendor_name": "CloudScale Solutions LLC",
+    "po_number": "PO-2026-101",
+    "total_due": 4500.0,
+    "decision": "APPROVED",
+    "reason_code": "CLEAN_MATCH",
+    "headline": "Ready to pay",
+    "executive_summary": "Items and prices match PO-2026-101. Vendor is approved under Net 30 terms.",
+    "recommended_action": "Approved for payment.",
+    "discrepancies": [],
+    "rules_evaluated": [
+      {
+        "rule_id": "RULE-DUP-01",
+        "name": "Duplicate Invoice Detection",
+        "status": "PASS",
+        "severity": "INFO",
+        "detail": "No previous payments found for this invoice."
+      },
+      {
+        "rule_id": "RULE-VEND-01",
+        "name": "Vendor Registry Verification",
+        "status": "PASS",
+        "severity": "INFO",
+        "detail": "Vendor verified: 'CloudScale Solutions LLC' (Tax ID: US-948210394)."
+      },
+      {
+        "rule_id": "RULE-PO-01",
+        "name": "Purchase Order Association",
+        "status": "PASS",
+        "severity": "INFO",
+        "detail": "Linked to PO 'PO-2026-101' (Status: OPEN, Remaining Budget: $4,500.00)."
+      },
+      {
+        "rule_id": "RULE-LINE-01",
+        "name": "Line Item Contract Price Matching",
+        "status": "PASS",
+        "severity": "INFO",
+        "detail": "All line items match contracted rates and quantities."
+      },
+      {
+        "rule_id": "RULE-TOL-01",
+        "name": "Price & Surcharge Tolerance Policy",
+        "status": "PASS",
+        "severity": "INFO",
+        "detail": "Invoice totals strictly conform to PO expectations."
+      }
+    ],
+    "extracted_data": {
+      "invoice_number": "INV-CS-10492",
+      "invoice_date": "2026-11-20",
+      "due_date": "2026-12-20",
+      "po_reference": "PO-2026-101",
+      "vendor_name": "CloudScale Solutions LLC",
+      "vendor_tax_id": "US-948210394",
+      "subtotal": 4500.0,
+      "tax": 0.0,
+      "extra_fee_label": null,
+      "extra_fee_amount": 0.0,
+      "total_due": 4500.0,
+      "line_items": [
+        {
+          "description": "Enterprise Kubernetes Managed Node (Monthly)",
+          "quantity": 3,
+          "unit_price": 1500.0,
+          "total_price": 4500.0
+        }
+      ],
+      "raw_text": "CloudScale Solutions LLC\n500 Cloud Valley Pkwy, Suite 200\nAustin, TX 78701\nTax ID / EIN: US-948210394\nINVOICE\nInvoice #: INV-CS-10492\nDate: 2026-11-20\nPayment Due: 2026-12-20\nPO Reference: PO-2026-101\nBILL TO:\nREMIT PAYMENT TO:\nAcme Technologies Global Inc.\nAttn: Accounts Payable\n100 Innovation Way, Suite 400\nSan Francisco, CA 94107\nCloudScale Solutions LLC\nACH / Wire Transfer Preferred\nterms: Net 30\nDESCRIPTION\nQTY\nUNIT PRICE\nAMOUNT\nEnterprise Kubernetes Managed Node (Monthly)\n3\n$1,500.00\n$4,500.00\nThank you for your business! Net 30 payment terms apply.\nSubtotal:\n$4,500.00\nTax (Estimated / Exempt):\n$0.00\nTotal Due:\n$4,500.00\n\n",
+      "page_count": 1,
+      "filename": "01_happy_path_clean.pdf"
+    },
+    "line_item_matches": [
+      {
+        "invoice_item": {
+          "description": "Enterprise Kubernetes Managed Node (Monthly)",
+          "quantity": 3,
+          "unit_price": 1500.0,
+          "total_price": 4500.0
+        },
+        "matched_po_item": {
+          "item_id": "ITEM-101-1",
+          "description": "Enterprise Kubernetes Managed Node (Monthly)",
+          "quantity": 3,
+          "unit_price": 1500.0,
+          "total_price": 4500.0,
+          "billed_quantity": 0
+        },
+        "match_type": "EXACT_MATCH",
+        "similarity": 1.0,
+        "qty_billed": 3,
+        "qty_ordered": 3,
+        "unit_price_billed": 1500.0,
+        "unit_price_contracted": 1500.0,
+        "unit_price_diff": 0.0,
+        "unit_price_pct_diff": 0.0,
+        "amount_billed": 4500.0,
+        "amount_contracted": 4500.0,
+        "amount_diff": 0.0
+      }
+    ],
+    "vendor_match": {
+      "matched": true,
+      "status": "APPROVED",
+      "vendor_record": {
+        "id": "VEND-001",
+        "name": "CloudScale Solutions LLC",
+        "aliases": [
+          "CloudScale",
+          "CloudScale Solutions",
+          "CloudScale Inc."
+        ],
+        "tax_id": "US-948210394",
+        "status": "APPROVED",
+        "payment_terms": "Net 30",
+        "email": "billing@cloudscale.io"
+      },
+      "confidence": 1.0,
+      "notes": "Vendor verified: 'CloudScale Solutions LLC' (Tax ID: US-948210394)."
+    },
+    "po_match": {
+      "matched": true,
+      "method": "EXPLICIT_PO_NUMBER",
+      "po_record": {
+        "po_number": "PO-2026-101",
+        "vendor_id": "VEND-001",
+        "vendor_name": "CloudScale Solutions LLC",
+        "issue_date": "2026-10-15",
+        "status": "OPEN",
+        "currency": "USD",
+        "total_amount": 4500.0,
+        "remaining_balance": 4500.0,
+        "line_items": [
+          {
+            "item_id": "ITEM-101-1",
+            "description": "Enterprise Kubernetes Managed Node (Monthly)",
+            "quantity": 3,
+            "unit_price": 1500.0,
+            "total_price": 4500.0,
+            "billed_quantity": 0
+          }
+        ]
+      },
+      "confidence": 1.0,
+      "notes": "Matched explicit Purchase Order 'PO-2026-101'."
+    },
+    "total_duration_ms": 28.9,
+    "stages": [
+      {
+        "stage_id": 1,
+        "name": "Document Ingestion & Optical Parsing",
+        "status": "COMPLETED",
+        "duration_ms": 28.3,
+        "summary": "Extracted 1 page(s) and 1 line item candidates from PDF.",
+        "data": {
+          "filename": "01_happy_path_clean.pdf",
+          "page_count": 1,
+          "raw_characters": 636
+        }
+      },
+      {
+        "stage_id": 2,
+        "name": "Entity Normalization & Structuring",
+        "status": "COMPLETED",
+        "duration_ms": 0.0,
+        "summary": "Structured Invoice #INV-CS-10492 from vendor 'CloudScale Solutions LLC'. Total: $4,500.00.",
+        "data": {
+          "invoice_number": "INV-CS-10492",
+          "invoice_date": "2026-11-20",
+          "due_date": "2026-12-20",
+          "po_reference": "PO-2026-101",
+          "vendor_name": "CloudScale Solutions LLC",
+          "vendor_tax_id": "US-948210394",
+          "line_items_count": 1,
+          "subtotal": 4500.0,
+          "tax": 0.0,
+          "extra_fee": 0.0,
+          "total_due": 4500.0
+        }
+      },
+      {
+        "stage_id": 3,
+        "name": "Procurement Cross-Referencing & 3-Way Match",
+        "status": "COMPLETED",
+        "duration_ms": 0.3,
+        "summary": "Vendor match: APPROVED | PO match: EXPLICIT_PO_NUMBER | Matched 1 line item(s).",
+        "data": {
+          "vendor_match": {
+            "matched": true,
+            "status": "APPROVED",
+            "vendor_record": {
+              "id": "VEND-001",
+              "name": "CloudScale Solutions LLC",
+              "aliases": [
+                "CloudScale",
+                "CloudScale Solutions",
+                "CloudScale Inc."
+              ],
+              "tax_id": "US-948210394",
+              "status": "APPROVED",
+              "payment_terms": "Net 30",
+              "email": "billing@cloudscale.io"
+            },
+            "confidence": 1.0,
+            "notes": "Vendor verified: 'CloudScale Solutions LLC' (Tax ID: US-948210394)."
+          },
+          "po_match": {
+            "matched": true,
+            "method": "EXPLICIT_PO_NUMBER",
+            "po_record": {
+              "po_number": "PO-2026-101",
+              "vendor_id": "VEND-001",
+              "vendor_name": "CloudScale Solutions LLC",
+              "issue_date": "2026-10-15",
+              "status": "OPEN",
+              "currency": "USD",
+              "total_amount": 4500.0,
+              "remaining_balance": 4500.0,
+              "line_items": [
+                {
+                  "item_id": "ITEM-101-1",
+                  "description": "Enterprise Kubernetes Managed Node (Monthly)",
+                  "quantity": 3,
+                  "unit_price": 1500.0,
+                  "total_price": 4500.0,
+                  "billed_quantity": 0
+                }
+              ]
+            },
+            "confidence": 1.0,
+            "notes": "Matched explicit Purchase Order 'PO-2026-101'."
+          },
+          "line_item_matches": [
+            {
+              "invoice_item": {
+                "description": "Enterprise Kubernetes Managed Node (Monthly)",
+                "quantity": 3,
+                "unit_price": 1500.0,
+                "total_price": 4500.0
+              },
+              "matched_po_item": {
+                "item_id": "ITEM-101-1",
+                "description": "Enterprise Kubernetes Managed Node (Monthly)",
+                "quantity": 3,
+                "unit_price": 1500.0,
+                "total_price": 4500.0,
+                "billed_quantity": 0
+              },
+              "match_type": "EXACT_MATCH",
+              "similarity": 1.0,
+              "qty_billed": 3,
+              "qty_ordered": 3,
+              "unit_price_billed": 1500.0,
+              "unit_price_contracted": 1500.0,
+              "unit_price_diff": 0.0,
+              "unit_price_pct_diff": 0.0,
+              "amount_billed": 4500.0,
+              "amount_contracted": 4500.0,
+              "amount_diff": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "stage_id": 4,
+        "name": "Business Rules & Tolerance Evaluation",
+        "status": "COMPLETED",
+        "duration_ms": 0.1,
+        "summary": "Evaluated 5 policies. Rules status: APPROVED.",
+        "data": {
+          "rules_evaluated": [
+            {
+              "rule_id": "RULE-DUP-01",
+              "name": "Duplicate Invoice Detection",
+              "status": "PASS",
+              "severity": "INFO",
+              "detail": "No previous payments found for this invoice."
+            },
+            {
+              "rule_id": "RULE-VEND-01",
+              "name": "Vendor Registry Verification",
+              "status": "PASS",
+              "severity": "INFO",
+              "detail": "Vendor verified: 'CloudScale Solutions LLC' (Tax ID: US-948210394)."
+            },
+            {
+              "rule_id": "RULE-PO-01",
+              "name": "Purchase Order Association",
+              "status": "PASS",
+              "severity": "INFO",
+              "detail": "Linked to PO 'PO-2026-101' (Status: OPEN, Remaining Budget: $4,500.00)."
+            },
+            {
+              "rule_id": "RULE-LINE-01",
+              "name": "Line Item Contract Price Matching",
+              "status": "PASS",
+              "severity": "INFO",
+              "detail": "All line items match contracted rates and quantities."
+            },
+            {
+              "rule_id": "RULE-TOL-01",
+              "name": "Price & Surcharge Tolerance Policy",
+              "status": "PASS",
+              "severity": "INFO",
+              "detail": "Invoice totals strictly conform to PO expectations."
+            }
+          ],
+          "discrepancies": []
+        }
+      },
+      {
+        "stage_id": 5,
+        "name": "Decision Synthesis & Action Routing",
+        "status": "COMPLETED",
+        "duration_ms": 0.0,
+        "summary": "Final Decision: APPROVED. Approved for payment.",
+        "data": {
+          "decision": "APPROVED",
+          "reason_code": "CLEAN_MATCH",
+          "executive_summary": "Items and prices match PO-2026-101. Vendor is approved under Net 30 terms.",
+          "recommended_action": "Approved for payment."
+        }
+      }
+    ]
+  }
+]

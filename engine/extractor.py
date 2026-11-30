@@ -1,12 +1,120 @@
 """
 Multi-modal PDF Extractor for Invoices.
 Extracts header fields, vendor metadata, line items, and financial totals from PDF documents.
+Uses Gemini Vision API for scanned/photo invoices, with Tesseract OCR as fallback.
 """
 
 import re
 import os
+import json
+import base64
 from typing import Dict, Any, List, Optional
 import pymupdf
+
+
+def _try_gemini_vision(image_path: str) -> Optional[Dict[str, Any]]:
+    """
+    Use Google Gemini Vision API to extract invoice fields from an image.
+    Returns parsed dict on success, None on failure.
+    """
+    api_key = os.environ.get("GEMINI_API_KEY", "")
+    if not api_key:
+        return None
+
+    try:
+        from google import genai
+        from google.genai import types
+
+        client = genai.Client(api_key=api_key)
+
+        # Read image file and encode as base64
+        with open(image_path, "rb") as f:
+            image_bytes = f.read()
+
+        # Determine MIME type
+        ext = os.path.splitext(image_path)[1].lower()
+        mime_map = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".pdf": "application/pdf"}
+        mime_type = mime_map.get(ext, "image/jpeg")
+
+        prompt = """Analyze this invoice image and extract all details in this exact JSON format.
+Be very precise with numbers, vendor names, and dates. Read every field carefully from the document.
+
+{
+  "vendor_name": "exact vendor/company name from the invoice header",
+  "vendor_tax_id": "GSTIN, Tax ID, EIN, or null if not found",
+  "invoice_number": "exact invoice number or null",
+  "invoice_date": "date as shown on invoice or null",
+  "due_date": "payment due date or null",
+  "po_reference": "PO number if mentioned, or null",
+  "subtotal": 0.00,
+  "tax": 0.00,
+  "total_due": 0.00,
+  "line_items": [
+    {
+      "description": "item description",
+      "quantity": 1,
+      "unit_price": 0.00,
+      "total_price": 0.00
+    }
+  ]
+}
+
+Return ONLY the JSON, no other text."""
+
+        response = client.models.generate_content(
+            model="gemini-2.5-flash",
+            contents=[
+                types.Part.from_bytes(data=image_bytes, mime_type=mime_type),
+                prompt
+            ],
+            config=types.GenerateContentConfig(
+                temperature=0.1,
+            ),
+        )
+
+        response_text = response.text.strip()
+        # Strip markdown code fences if present
+        if response_text.startswith("```"):
+            lines = response_text.split("\n")
+            # Remove first line (```json) and last line (```)
+            lines = [l for l in lines if not l.strip().startswith("```")]
+            response_text = "\n".join(lines)
+
+        data = json.loads(response_text)
+
+        # Normalize the response
+        result = {
+            "vendor_name": data.get("vendor_name") or "Unknown Vendor",
+            "vendor_tax_id": data.get("vendor_tax_id"),
+            "invoice_number": data.get("invoice_number"),
+            "invoice_date": data.get("invoice_date"),
+            "due_date": data.get("due_date"),
+            "po_reference": data.get("po_reference"),
+            "subtotal": float(data.get("subtotal", 0)),
+            "tax": float(data.get("tax", 0)),
+            "total_due": float(data.get("total_due", 0)),
+            "extra_fee_label": None,
+            "extra_fee_amount": 0.0,
+            "line_items": [],
+            "raw_text": f"[Gemini Vision Extract] Vendor: {data.get('vendor_name')}, Invoice: {data.get('invoice_number')}, Total: {data.get('total_due')}",
+            "is_scanned_image": True,
+            "extraction_method": "gemini_vision"
+        }
+
+        for item in data.get("line_items", []):
+            result["line_items"].append({
+                "description": item.get("description", ""),
+                "quantity": int(item.get("quantity", 1)),
+                "unit_price": float(item.get("unit_price", 0)),
+                "total_price": float(item.get("total_price", 0))
+            })
+
+        return result
+
+    except Exception as e:
+        print(f"[Gemini Vision] Failed: {e}")
+        return None
+
 
 class InvoiceExtractor:
     def __init__(self):
@@ -27,11 +135,26 @@ class InvoiceExtractor:
         doc = pymupdf.open(pdf_path)
         full_text = ""
         pages_text = []
+        is_scanned = False
+        original_image_path = None
 
         for page in doc:
             p_text = page.get_text()
             # If page has no digital text layer (scanned paper / photo), invoke Vision OCR
             if not p_text.strip():
+                is_scanned = True
+                # Try to extract the embedded image for Gemini Vision
+                images = page.get_images()
+                if images:
+                    try:
+                        xref = images[0][0]
+                        pix = pymupdf.Pixmap(doc, xref)
+                        img_path = pdf_path.rsplit(".", 1)[0] + "_page_img.png"
+                        pix.save(img_path)
+                        original_image_path = img_path
+                    except Exception:
+                        pass
+
                 try:
                     tp = page.get_textpage_ocr(language="eng", full=True)
                     p_text = page.get_text("text", textpage=tp)
@@ -42,7 +165,31 @@ class InvoiceExtractor:
 
         doc.close()
 
-        # Parse extracted fields
+        # For scanned images, try Gemini Vision first (much more accurate than Tesseract)
+        if is_scanned and original_image_path and os.path.exists(original_image_path):
+            gemini_result = _try_gemini_vision(original_image_path)
+            if gemini_result and gemini_result.get("vendor_name") and gemini_result["vendor_name"] != "Unknown Vendor":
+                gemini_result["page_count"] = len(pages_text)
+                gemini_result["filename"] = os.path.basename(pdf_path)
+                # Keep the Tesseract raw text as backup context
+                gemini_result["raw_text"] = gemini_result.get("raw_text", "") + "\n" + full_text
+                return gemini_result
+
+        # Also check if the original image file exists alongside the PDF (server.py saves it)
+        if is_scanned:
+            # Check for the original uploaded image file
+            base_no_ext = os.path.splitext(pdf_path)[0]
+            for ext in [".jpg", ".jpeg", ".png"]:
+                candidate = base_no_ext + ext
+                if os.path.exists(candidate):
+                    gemini_result = _try_gemini_vision(candidate)
+                    if gemini_result and gemini_result.get("vendor_name") and gemini_result["vendor_name"] != "Unknown Vendor":
+                        gemini_result["page_count"] = len(pages_text)
+                        gemini_result["filename"] = os.path.basename(pdf_path)
+                        gemini_result["raw_text"] = gemini_result.get("raw_text", "") + "\n" + full_text
+                        return gemini_result
+
+        # Fallback to regex parsing of Tesseract/digital text
         parsed_data = self._parse_text(full_text)
         parsed_data["page_count"] = len(pages_text)
         parsed_data["filename"] = os.path.basename(pdf_path)

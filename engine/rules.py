@@ -191,7 +191,9 @@ class APRuleEngine:
         if expected_total == 0.0 and po_rec:
             expected_total = po_rec.get("total_amount", inv_total)
 
-        variance_usd = inv_total - expected_total
+        inv_tax = extracted.get("tax", 0.0)
+        net_inv_total = (inv_total - inv_tax) if (inv_tax > 0 and inv_total > expected_total) else inv_total
+        variance_usd = net_inv_total - expected_total
         variance_pct = (variance_usd / expected_total * 100.0) if expected_total > 0 else 0.0
 
         is_split_po = False

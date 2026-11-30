@@ -524,12 +524,17 @@ function initPOModal() {
   const btnOpen = document.getElementById('btn-open-create-po');
   const btnClose = document.getElementById('btn-close-po-modal');
   const btnCancel = document.getElementById('btn-cancel-po');
+  const btnAddItem = document.getElementById('btn-add-po-item');
+  const itemsContainer = document.getElementById('po-items-container');
   const form = document.getElementById('form-create-po');
-  const qtyInput = document.getElementById('new-po-qty');
-  const priceInput = document.getElementById('new-po-price');
   const totalDisplay = document.getElementById('po-estimated-total');
 
-  const show = () => modal.classList.remove('hidden');
+  const show = () => {
+    modal.classList.remove('hidden');
+    if (itemsContainer && itemsContainer.children.length === 0) {
+      addPOItemRow('', 1, 100.00);
+    }
+  };
   const hide = () => modal.classList.add('hidden');
 
   btnOpen?.addEventListener('click', show);
@@ -540,22 +545,103 @@ function initPOModal() {
     if (e.target === modal) hide();
   });
 
-  const updateTotal = () => {
-    const qty = parseInt(qtyInput?.value || 1);
-    const price = parseFloat(priceInput?.value || 0);
-    const total = qty * price;
-    if (totalDisplay) totalDisplay.innerText = `$${total.toLocaleString(undefined, { minimumFractionDigits: 2 })}`;
-  };
-  qtyInput?.addEventListener('input', updateTotal);
-  priceInput?.addEventListener('input', updateTotal);
+  function calculatePOTotal() {
+    let grandTotal = 0;
+    const rows = itemsContainer?.querySelectorAll('.po-item-row') || [];
+    rows.forEach(row => {
+      const qty = parseFloat(row.querySelector('.po-item-qty')?.value || 0);
+      const price = parseFloat(row.querySelector('.po-item-price')?.value || 0);
+      const subtotal = qty * price;
+      grandTotal += subtotal;
+      const subDisplay = row.querySelector('.po-item-subtotal');
+      if (subDisplay) {
+        subDisplay.innerText = `$${subtotal.toLocaleString(undefined, { minimumFractionDigits: 2 })}`;
+      }
+    });
+    if (totalDisplay) {
+      totalDisplay.innerText = `$${grandTotal.toLocaleString(undefined, { minimumFractionDigits: 2 })}`;
+    }
+  }
+
+  function addPOItemRow(desc = '', qty = 1, price = 100.00) {
+    if (!itemsContainer) return;
+    const row = document.createElement('div');
+    row.className = 'po-item-row p-3 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2 relative transition-all';
+    row.innerHTML = `
+      <div class="flex items-center gap-2">
+        <input type="text" class="po-item-desc input-field flex-1 px-3 py-1.5 border border-slate-200 rounded-lg text-slate-900 text-xs bg-white focus:border-blue-500" placeholder="Item description (e.g. Dell Monitor 27-inch)" value="${desc}" required>
+        <button type="button" class="btn-remove-po-item text-slate-400 hover:text-rose-600 p-1 rounded transition-colors" title="Remove item">
+          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+      <div class="grid grid-cols-3 gap-2 items-center">
+        <div class="flex items-center gap-1.5 bg-white border border-slate-200 rounded-lg px-2 py-1">
+          <span class="text-[11px] text-slate-400 font-medium">Qty:</span>
+          <input type="number" min="1" value="${qty}" class="po-item-qty w-full text-xs text-slate-900 border-none p-0 focus:outline-none" required>
+        </div>
+        <div class="flex items-center gap-1.5 bg-white border border-slate-200 rounded-lg px-2 py-1">
+          <span class="text-[11px] text-slate-400 font-medium">Rate ($):</span>
+          <input type="number" step="0.01" min="0" value="${price.toFixed(2)}" class="po-item-price w-full text-xs text-slate-900 font-mono border-none p-0 focus:outline-none" required>
+        </div>
+        <div class="text-right">
+          <span class="text-[11px] text-slate-400 block text-right">Subtotal</span>
+          <span class="po-item-subtotal text-xs font-bold text-slate-800 font-mono tabular-nums">$0.00</span>
+        </div>
+      </div>
+    `;
+
+    const qtyInput = row.querySelector('.po-item-qty');
+    const priceInput = row.querySelector('.po-item-price');
+    qtyInput?.addEventListener('input', calculatePOTotal);
+    priceInput?.addEventListener('input', calculatePOTotal);
+
+    const btnRemove = row.querySelector('.btn-remove-po-item');
+    btnRemove?.addEventListener('click', () => {
+      const allRows = itemsContainer.querySelectorAll('.po-item-row');
+      if (allRows.length > 1) {
+        row.remove();
+        calculatePOTotal();
+      } else {
+        showToast('Purchase Order must have at least one line item', 'info');
+      }
+    });
+
+    itemsContainer.appendChild(row);
+    lucide.createIcons();
+    calculatePOTotal();
+  }
+
+  btnAddItem?.addEventListener('click', () => {
+    addPOItemRow('', 1, 100.00);
+  });
+
+  // Default initial row
+  addPOItemRow('Dell UltraSharp 27-inch Monitor', 1, 350.00);
 
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const poNum = document.getElementById('new-po-number').value.trim();
     const vendor = document.getElementById('new-po-vendor').value.trim();
-    const itemDesc = document.getElementById('new-po-item').value.trim();
-    const qty = parseInt(document.getElementById('new-po-qty').value, 10);
-    const price = parseFloat(document.getElementById('new-po-price').value);
+
+    const lineItems = [];
+    const rows = itemsContainer?.querySelectorAll('.po-item-row') || [];
+    rows.forEach(row => {
+      const desc = row.querySelector('.po-item-desc')?.value.trim();
+      const qty = parseInt(row.querySelector('.po-item-qty')?.value || 1, 10);
+      const price = parseFloat(row.querySelector('.po-item-price')?.value || 0);
+      if (desc && qty > 0) {
+        lineItems.push({
+          description: desc,
+          quantity: qty,
+          unit_price: price
+        });
+      }
+    });
+
+    if (lineItems.length === 0) {
+      showToast('Please add at least one line item with a description', 'warning');
+      return;
+    }
 
     try {
       const res = await fetch('/api/pos', {
@@ -564,15 +650,16 @@ function initPOModal() {
         body: JSON.stringify({
           po_number: poNum,
           vendor_name: vendor,
-          line_items: [{ description: itemDesc, quantity: qty, unit_price: price }]
+          line_items: lineItems
         })
       });
 
       if (res.ok) {
         hide();
         form.reset();
-        updateTotal();
-        showToast(`Purchase order ${poNum} saved successfully`, 'success');
+        itemsContainer.innerHTML = '';
+        addPOItemRow('', 1, 100.00);
+        showToast(`Purchase order ${poNum} created with ${lineItems.length} items!`, 'success');
         loadPOs();
       } else {
         const errData = await res.json();

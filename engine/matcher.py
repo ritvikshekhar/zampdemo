@@ -18,8 +18,39 @@ class ProcurementMatcher:
         """
         raw_name = extracted.get("vendor_name")
         tax_id = extracted.get("vendor_tax_id")
+        raw_text = extracted.get("raw_text", "")
 
         matched = self.db.find_vendor(raw_name, tax_id)
+
+        # Fallback: if raw_name was noisy or unapproved, scan full text for any registered vendor or Tax ID
+        if not matched and raw_text:
+            cleaned_full = raw_text.upper().replace(" ", "")
+            for v in self.db.vendors:
+                v_tax = (v.get("tax_id") or "").upper().replace(" ", "")
+                if v_tax and len(v_tax) >= 5 and v_tax in cleaned_full:
+                    matched = v
+                    extracted["vendor_name"] = v["name"]
+                    extracted["vendor_tax_id"] = v.get("tax_id")
+                    break
+                
+                v_name_clean = v["name"].upper().replace(" ", "")
+                if v_name_clean and len(v_name_clean) >= 4 and v_name_clean in cleaned_full:
+                    matched = v
+                    extracted["vendor_name"] = v["name"]
+                    if v.get("tax_id"):
+                        extracted["vendor_tax_id"] = v.get("tax_id")
+                    break
+                
+                for alias in v.get("aliases", []):
+                    alias_clean = alias.upper().replace(" ", "")
+                    if alias_clean and len(alias_clean) >= 4 and alias_clean in cleaned_full:
+                        matched = v
+                        extracted["vendor_name"] = v["name"]
+                        if v.get("tax_id"):
+                            extracted["vendor_tax_id"] = v.get("tax_id")
+                        break
+                if matched:
+                    break
 
         if not matched:
             return {

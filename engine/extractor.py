@@ -81,14 +81,17 @@ class InvoiceExtractor:
         
         # Fallback for slash-format invoice numbers (e.g. RJ/2017-18/103)
         if not invoice_number:
-            slash_inv = re.search(r'\b([A-Za-z0-9\-_]{2,}/[0-9]{4}-[0-9]{2}/[0-9]+)\b', text)
+            slash_inv = re.search(r'\b([A-Za-z0-9\-_]{2,}\s*/\s*[0-9]{4}\s*-\s*[0-9]{2}\s*/\s*[0-9]+)\b', text)
             if slash_inv:
-                invoice_number = slash_inv.group(1).strip()
+                invoice_number = slash_inv.group(1).replace(" ", "").strip()
 
         # 2. Invoice Date & Due Date
         date_match = re.search(r'\b(?:Dated?|Date)\s*[:.\s]*\n?\s*([0-9]{1,4}[-/ ][A-Za-z0-9]{2,4}[-/ ][0-9]{2,4})', text, re.IGNORECASE)
         if not date_match:
             date_match = re.search(r'\bDate\s*[:.\s]*\n?\s*([0-9]{4}-[0-9]{2}-[0-9]{2})', text, re.IGNORECASE)
+        if not date_match:
+            # Fallback for standard date stamps like 25-Sep-2017
+            date_match = re.search(r'\b([0-9]{1,2}-[A-Za-z]{3}-[0-9]{2,4})\b', text)
         invoice_date = date_match.group(1).strip() if date_match else None
 
         due_date_match = re.search(r'(?:Payment\s+Due|Due\s+Date)\s*[:.\s]*\n?\s*([0-9]{1,4}[-/ ][A-Za-z0-9]{2,4}[-/ ][0-9]{2,4})', text, re.IGNORECASE)
@@ -110,24 +113,22 @@ class InvoiceExtractor:
         tax_id = tax_id_match.group(1).strip() if tax_id_match else None
 
         # 5. Vendor Name
-        # Ignore noisy header lines, stamps, or document titles
-        IGNORE_HEADERS = {
-            "TAX INVOICE", "INVOICE", "ORIGINAL FOR RECIPIENT", "DUPLICATE FOR TRANSPORTER",
-            "TRIPLICATE FOR SUPPLIER", "BILL TO:", "BILL TO", "SHIP TO:", "SHIP TO",
-            "DESCRIPTION", "PFMS", "ENEEMCEE", "DELIVERY NOTE", "BUYER", "SUPPLIER"
-        }
+        NOISE_WORDS = [
+            "TAXINVOICE", "INVOICE", "ORIGINAL", "RECIPIENT", "TRANSPORTER",
+            "SUPPLIER", "BILLTO", "SHIPTO", "DESCRIPTION", "PFMS", "ENEEMCEE",
+            "DELIVERYNOTE", "BUYER", "VALIDFOR", "DUPLICATE", "TRIPLICATE"
+        ]
         
         vendor_name = None
-        # Clean up lines and search top 12 lines for best vendor candidate
+        # Clean up lines and search top 20 lines for best vendor candidate
         candidate_lines = []
-        for line in lines[:15]:
+        for line in lines[:25]:
             cleaned = line.strip()
-            # Remove punctuation, check if not in ignore set and not pure numbers/dates
+            cleaned_upper_no_space = cleaned.upper().replace(" ", "")
+            # Check if not noise, not pure numbers/punctuation
             if (len(cleaned) >= 3 and 
-                cleaned.upper() not in IGNORE_HEADERS and 
-                not re.match(r'^[0-9\-\./ ]+$', cleaned) and
-                not cleaned.upper().startswith("VALID FOR") and
-                not cleaned.upper().startswith("ORIGINAL")):
+                not any(w in cleaned_upper_no_space for w in NOISE_WORDS) and
+                not re.match(r'^[0-9\-\./ ]+$', cleaned)):
                 candidate_lines.append(cleaned)
 
         if candidate_lines:
@@ -140,13 +141,14 @@ class InvoiceExtractor:
             
             # If still None, look for line preceding address cues (NEAR, BEHIND, ROAD, STREET, GSTIN)
             if not vendor_name:
-                for idx, line in enumerate(lines[:10]):
+                for idx, line in enumerate(lines[:15]):
                     if any(cue in line.upper() for cue in ["NEAR ", "BEHIND ", "ROAD", "STREET", "GSTIN"]):
                         # The vendor is likely the candidate right above it
                         prev_idx = idx - 1
                         while prev_idx >= 0:
                             prev_line = lines[prev_idx].strip()
-                            if prev_line.upper() not in IGNORE_HEADERS and len(prev_line) > 2:
+                            prev_no_space = prev_line.upper().replace(" ", "")
+                            if not any(w in prev_no_space for w in NOISE_WORDS) and len(prev_line) > 2:
                                 vendor_name = prev_line
                                 break
                             prev_idx -= 1
@@ -161,13 +163,16 @@ class InvoiceExtractor:
             vendor_name = "Unknown Vendor"
 
         # 6. Financial Totals
-        total_match = re.search(r'(?:Total\s+Due|Total\s+Amount|Grand\s+Total|Total)\s*[:.\s]*\$?([0-9,]+\.[0-9]{2})', text, re.IGNORECASE)
+        total_match = re.search(r'(?:Total\s+Due|Total\s+Amount|Grand\s+Total|Total)\s*[:.\s]*\$?([0-9,]+(?:\.[0-9]{2})?)', text, re.IGNORECASE)
         if total_match:
             total_due = float(total_match.group(1).replace(",", ""))
         else:
-            amounts = re.findall(r'\b([0-9]{1,3}(?:,[0-9]{2,3})*(?:\.[0-9]{2}))\b', text)
+            # Match currency numbers with commas (e.g. 2,88,534.00 or 2,88,534 or 55,000)
+            amounts = re.findall(r'\b([0-9]{1,3}(?:,[0-9]{2,3})+(?:\.[0-9]{2})?)\b', text)
+            if not amounts:
+                amounts = re.findall(r'\b([0-9,]+\.[0-9]{2})\b', text)
             if amounts:
-                clean_amts = [float(a.replace(",", "")) for a in amounts]
+                clean_amts = [float(a.replace(",", "")) for a in amounts if float(a.replace(",", "")) < 100000000]
                 total_due = max(clean_amts) if clean_amts else 0.0
             else:
                 total_due = 0.0

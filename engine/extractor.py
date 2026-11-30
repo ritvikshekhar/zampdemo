@@ -71,20 +71,31 @@ class InvoiceExtractor:
         lines = [line.strip() for line in text.split("\n") if line.strip()]
 
         # 1. Invoice Number
-        inv_num_match = re.search(r'Invoice\s*(?:#|No\.?|Number)?:\s*([A-Za-z0-9\-_/]+)', text, re.IGNORECASE)
-        invoice_number = inv_num_match.group(1).strip() if inv_num_match else None
+        inv_num_match = re.search(r'(?:Invoice\s*(?:#|No\.?|Number)|Inv\s*No\.?|Invoice\s*:)\s*[:.\s]*\n?\s*([A-Za-z0-9\-_/]+)', text, re.IGNORECASE)
+        invoice_number = None
+        if inv_num_match:
+            candidate = inv_num_match.group(1).strip()
+            # Avoid matching headers like "Dated" or "Valid" if on same line
+            if candidate.lower() not in ("dated", "date", "supplier", "delivery", "valid", "original"):
+                invoice_number = candidate
+        
+        # Fallback for slash-format invoice numbers (e.g. RJ/2017-18/103)
+        if not invoice_number:
+            slash_inv = re.search(r'\b([A-Za-z0-9\-_]{2,}/[0-9]{4}-[0-9]{2}/[0-9]+)\b', text)
+            if slash_inv:
+                invoice_number = slash_inv.group(1).strip()
 
         # 2. Invoice Date & Due Date
-        date_match = re.search(r'\b(?:Dated?|Date):\s*([0-9]{1,4}[-/ ][A-Za-z0-9]{2,4}[-/ ][0-9]{2,4})', text, re.IGNORECASE)
+        date_match = re.search(r'\b(?:Dated?|Date)\s*[:.\s]*\n?\s*([0-9]{1,4}[-/ ][A-Za-z0-9]{2,4}[-/ ][0-9]{2,4})', text, re.IGNORECASE)
         if not date_match:
-            date_match = re.search(r'\bDate:\s*([0-9]{4}-[0-9]{2}-[0-9]{2})', text, re.IGNORECASE)
+            date_match = re.search(r'\bDate\s*[:.\s]*\n?\s*([0-9]{4}-[0-9]{2}-[0-9]{2})', text, re.IGNORECASE)
         invoice_date = date_match.group(1).strip() if date_match else None
 
-        due_date_match = re.search(r'Payment\s+Due:\s*([0-9]{1,4}[-/ ][A-Za-z0-9]{2,4}[-/ ][0-9]{2,4})', text, re.IGNORECASE)
+        due_date_match = re.search(r'(?:Payment\s+Due|Due\s+Date)\s*[:.\s]*\n?\s*([0-9]{1,4}[-/ ][A-Za-z0-9]{2,4}[-/ ][0-9]{2,4})', text, re.IGNORECASE)
         due_date = due_date_match.group(1).strip() if due_date_match else None
 
         # 3. PO Reference
-        po_match = re.search(r'PO\s+Reference:\s*([A-Za-z0-9\-_/ ]+)', text, re.IGNORECASE)
+        po_match = re.search(r'(?:PO\s+Reference|Buyer\'s\s+Order\s+No\.?|Order\s*No\.?)\s*[:.\s]*\n?\s*([A-Za-z0-9\-_/ ]+)', text, re.IGNORECASE)
         po_reference = None
         if po_match:
             raw_po = po_match.group(1).strip()
@@ -95,32 +106,76 @@ class InvoiceExtractor:
                 po_reference = raw_po
 
         # 4. Tax ID / EIN / GSTIN
-        tax_id_match = re.search(r'(?:Tax\s*ID(?:\s*/\s*EIN)?|GSTIN(?:\s*/\s*UIN)?):\s*([A-Za-z0-9\-]+)', text, re.IGNORECASE)
+        tax_id_match = re.search(r'(?:GSTIN(?:\s*/\s*UIN)?|Tax\s*ID(?:\s*/\s*EIN)?)\s*[:.\s]*([A-Za-z0-9\-]+)', text, re.IGNORECASE)
         tax_id = tax_id_match.group(1).strip() if tax_id_match else None
 
         # 5. Vendor Name
+        # Ignore noisy header lines, stamps, or document titles
+        IGNORE_HEADERS = {
+            "TAX INVOICE", "INVOICE", "ORIGINAL FOR RECIPIENT", "DUPLICATE FOR TRANSPORTER",
+            "TRIPLICATE FOR SUPPLIER", "BILL TO:", "BILL TO", "SHIP TO:", "SHIP TO",
+            "DESCRIPTION", "PFMS", "ENEEMCEE", "DELIVERY NOTE", "BUYER", "SUPPLIER"
+        }
+        
         vendor_name = None
-        if len(lines) > 0:
-            vendor_name = lines[0]
-            if vendor_name.upper() in ("INVOICE", "TAX INVOICE", "BILL TO:", "DESCRIPTION"):
-                vendor_name = lines[1] if len(lines) > 1 else "Unknown Vendor"
+        # Clean up lines and search top 12 lines for best vendor candidate
+        candidate_lines = []
+        for line in lines[:15]:
+            cleaned = line.strip()
+            # Remove punctuation, check if not in ignore set and not pure numbers/dates
+            if (len(cleaned) >= 3 and 
+                cleaned.upper() not in IGNORE_HEADERS and 
+                not re.match(r'^[0-9\-\./ ]+$', cleaned) and
+                not cleaned.upper().startswith("VALID FOR") and
+                not cleaned.upper().startswith("ORIGINAL")):
+                candidate_lines.append(cleaned)
+
+        if candidate_lines:
+            # Check if any candidate has company keywords like DOT COM, INC, LLC, LTD, CORP
+            for cand in candidate_lines:
+                cand_upper = cand.upper()
+                if any(kw in cand_upper for kw in ["DOT COM", "INC", "LLC", "LTD", "CORP", "SOLUTIONS", "TECHNOLOGIES", "ENTERPRISES", "SYSTEMS"]):
+                    vendor_name = cand
+                    break
+            
+            # If still None, look for line preceding address cues (NEAR, BEHIND, ROAD, STREET, GSTIN)
+            if not vendor_name:
+                for idx, line in enumerate(lines[:10]):
+                    if any(cue in line.upper() for cue in ["NEAR ", "BEHIND ", "ROAD", "STREET", "GSTIN"]):
+                        # The vendor is likely the candidate right above it
+                        prev_idx = idx - 1
+                        while prev_idx >= 0:
+                            prev_line = lines[prev_idx].strip()
+                            if prev_line.upper() not in IGNORE_HEADERS and len(prev_line) > 2:
+                                vendor_name = prev_line
+                                break
+                            prev_idx -= 1
+                        if vendor_name:
+                            break
+            
+            # Fallback to first non-ignored candidate
+            if not vendor_name and candidate_lines:
+                vendor_name = candidate_lines[0]
+
+        if not vendor_name:
+            vendor_name = "Unknown Vendor"
 
         # 6. Financial Totals
-        total_match = re.search(r'(?:Total\s+Due|Total\s+Amount|Grand\s+Total|Total)\s*:\s*\$?([0-9,]+\.[0-9]{2})', text, re.IGNORECASE)
+        total_match = re.search(r'(?:Total\s+Due|Total\s+Amount|Grand\s+Total|Total)\s*[:.\s]*\$?([0-9,]+\.[0-9]{2})', text, re.IGNORECASE)
         if total_match:
             total_due = float(total_match.group(1).replace(",", ""))
         else:
-            amounts = re.findall(r'\$?([0-9,]+\.[0-9]{2})', text)
+            amounts = re.findall(r'\b([0-9]{1,3}(?:,[0-9]{2,3})*(?:\.[0-9]{2}))\b', text)
             if amounts:
                 clean_amts = [float(a.replace(",", "")) for a in amounts]
                 total_due = max(clean_amts) if clean_amts else 0.0
             else:
                 total_due = 0.0
 
-        subtotal_match = re.search(r'Subtotal:\s*\$?([0-9,]+\.[0-9]{2})', text, re.IGNORECASE)
+        subtotal_match = re.search(r'Subtotal\s*[:.\s]*\$?([0-9,]+\.[0-9]{2})', text, re.IGNORECASE)
         subtotal = float(subtotal_match.group(1).replace(",", "")) if subtotal_match else total_due
 
-        tax_match = re.search(r'(?:Output\s+CGST|Tax\s*(?:\([^)]+\))?):\s*\$?([0-9,]+\.[0-9]{2})', text, re.IGNORECASE)
+        tax_match = re.search(r'(?:Output\s+CGST|Tax\s*(?:\([^)]+\))?)\s*[:.\s]*\$?([0-9,]+\.[0-9]{2})', text, re.IGNORECASE)
         tax = float(tax_match.group(1).replace(",", "")) if tax_match else 0.0
 
         extra_fee_amount = 0.0
@@ -205,6 +260,24 @@ class InvoiceExtractor:
                         pass
 
                 curr += 1
+
+        # Match single-line table rows (e.g. "1 PROMETHEAN ACTIVE BOARD 18 % 1 PCS 55,000.00 PCS 55,000.00")
+        if not items:
+            gst_row_pat = r'^(?:[0-9]+\s+)?([A-Za-z0-9 \(\)\-_/]+?)\s+(?:[0-9]+(?:\.[0-9]+)?\s*%\s+)?([0-9]+)\s*(?:PCS|NOS|SET|JOB|UNITS|EA)?\s+\$?([0-9,]+\.[0-9]{2})\s*(?:PCS|NOS|SET|JOB)?\s*\$?([0-9,]+\.[0-9]{2})$'
+            for line in lines:
+                m = re.search(gst_row_pat, line.strip(), re.IGNORECASE)
+                if m:
+                    desc = m.group(1).strip()
+                    if desc.upper() not in ("DESCRIPTION", "QTY", "UNIT PRICE", "AMOUNT", "RATE"):
+                        try:
+                            items.append({
+                                "description": desc,
+                                "quantity": int(m.group(2)),
+                                "unit_price": float(m.group(3).replace(",", "")),
+                                "total_price": float(m.group(4).replace(",", ""))
+                            })
+                        except Exception:
+                            pass
 
         # Fallback if table structure had alternate spacing
         if not items:

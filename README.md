@@ -4,7 +4,7 @@
 **Business Buddy** is an enterprise-grade, explainable Accounts Payable (AP) automation platform that bridges the gap between raw, messy invoices (digital PDFs and physical camera photos) and corporate procurement ERP systems.
 
 * **Live Deployment:** [https://business-buddy-46gj.onrender.com/](https://business-buddy-46gj.onrender.com/)
-* **Demo Video (Loom):** [https://www.loom.com/share/a2cb5defa3da44e3a79238b446306628](https://www.loom.com/share/a2cb5defa3da44e3a79238b446306628)
+* **Demo Video (Loom):** [https://www.loom.com/share/ab56932751df4c2cb830ec05293a2220](https://www.loom.com/share/ab56932751df4c2cb830ec05293a2220)
 * **GitHub Repository:** [https://github.com/ritvikshekhar/zampdemo.git](https://github.com/ritvikshekhar/zampdemo.git)
 
 ---

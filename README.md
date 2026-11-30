@@ -4,6 +4,7 @@
 **Business Buddy** is an enterprise-grade, explainable Accounts Payable (AP) automation platform that bridges the gap between raw, messy invoices (digital PDFs and physical camera photos) and corporate procurement ERP systems.
 
 * **Live Deployment:** [https://business-buddy-46gj.onrender.com/](https://business-buddy-46gj.onrender.com/)
+* **Demo Video (Loom):** [https://www.loom.com/share/a2cb5defa3da44e3a79238b446306628](https://www.loom.com/share/a2cb5defa3da44e3a79238b446306628)
 * **GitHub Repository:** [https://github.com/ritvikshekhar/zampdemo.git](https://github.com/ritvikshekhar/zampdemo.git)
 
 ---
@@ -96,43 +97,6 @@ Business Buddy includes 7 pre-configured scenarios demonstrating handling of div
    * Uses clear business English rather than robotic jargon (e.g. *"Needs review before payment — Total amount exceeds high-value ceiling of $15,000.00"*).
 6. **Chronological Audit Ledger & KPIs:**
    * Real-time metrics tracking Approved Spend, Exception Review Rate, and full audit logs for compliance review.
-
----
-
-## 📋 5-Minute Demo Walkthrough Script (For Video Presentation)
-
-### 0:00 - 1:00 · The Problem & Architecture
-* *"Welcome. Today I'm demoing Business Buddy, an autonomous invoice processing platform for Problem Statement 1."*
-* *"AP teams spend hours manually cross-checking invoices against ERP purchase orders. Fatigue leads to costly mistakes: overpaying unapproved price hikes, misallocating partial delivery balances, or paying duplicate bills."*
-* *"Business Buddy automates this end-to-end through a 5-stage pipeline: Optical Ingestion → Structuring → 3-Way ERP Match → Policy & Tolerance Checks → Action Routing."*
-
-### 1:00 - 2:00 · Happy Path & Real-time Visualizer
-* Select **Scenario #1 (Standard Match)**.
-* Point out the live 5-stage progress animation:
-  * Stage 1: Document Ingestion & Optical Parsing
-  * Stage 2: Entity Normalization & Structuring
-  * Stage 3: Procurement ERP Cross-Referencing
-  * Stage 4: AP Business Rules & Tolerance Evaluation
-  * Stage 5: Decision Synthesis & Action Routing
-* Show the result: **Ready to Pay ($4,500.00)** with 100% line item alignment.
-* Click **Approve & Schedule Payment** — notice how the invoice preview unmounts immediately to prevent duplicate human actions.
-
-### 2:00 - 3:30 · Edge Cases Demonstration
-* **Split PO (Scenario #2)**: Show partial delivery ($5,000 billed against $12,000 PO). Switch to **Purchase Orders** tab to show the remaining budget on `PO-2026-102` dynamically reduced to $7,000.
-* **Tolerance Surcharge (Scenario #3)**: Show how a minor $12.50 fuel surcharge (+1.0%) auto-approves within company policy ($\le 2\%$ / $\$25$).
-* **Price Hike Discrepancy (Scenario #4)**: Show an unauthorized +18% unit price hike ($295 vs $250 contracted) instantly held with recommended credit memo action.
-* **Duplicate Fraud Block (Scenario #5)**: Show the hard **Rejected** verdict citing the exact settlement date of the previous invoice (`2026-11-10`).
-* **Entity Resolution (Scenario #6)**: Show how DBA alias *"Apex Tech Solutions"* with no explicit PO is matched to legal entity `Apex Hardware & Microelectronics` via item correlation.
-
-### 3:30 - 4:30 · Real Scanned Paper Photo & Custom POs
-* Upload **Scenario #7** (the real phone photo capture of the paper invoice).
-* Show how the engine reads the paper scan, resolves vendor `R J DOT COM`, matches `PO-2026-105`, itemizes all 9 line items, handles GST, and flags for Finance Director approval due to the $15,000 ceiling.
-* Open the **Purchase Orders** tab $\to$ click **+ Create Purchase Order** $\to$ show the multi-item builder allowing unlimited items with live auto-calculated totals.
-
-### 4:30 - 5:00 · Operations Dashboard & Conclusion
-* Switch to the **History** tab.
-* Review the live KPI metric cards (**Total Processed, Approved Spend, Review Rate**) and the tamper-evident chronological ledger.
-* *"In summary, Business Buddy eliminates manual data entry, prevents fraudulent double payments, and ensures human reviewers only spend time on genuine exceptions."*
 
 ---
 

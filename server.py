@@ -156,7 +156,63 @@ async def process_invoice_endpoint(
         result = pipeline.process_invoice(target_path, record_in_history=True)
         return JSONResponse(content=result)
     except Exception as e:
+        import traceback
+        traceback.print_exc()
         raise HTTPException(status_code=500, detail=f"Pipeline processing failed: {str(e)}")
+
+@app.post("/api/debug-ocr")
+async def debug_ocr_endpoint(file: UploadFile = File(...)):
+    """Debug endpoint: shows the raw OCR text extracted from an uploaded image/PDF."""
+    import pymupdf
+    safe_name = os.path.basename(file.filename)
+    target_path = os.path.join(UPLOADS_DIR, safe_name)
+    with open(target_path, "wb") as buffer:
+        shutil.copyfileobj(file.file, buffer)
+
+    # Convert image to PDF if needed
+    if target_path.lower().endswith((".png", ".jpg", ".jpeg")):
+        try:
+            pdf_target = os.path.splitext(target_path)[0] + ".pdf"
+            img_doc = pymupdf.open(target_path)
+            pdf_bytes = img_doc.convert_to_pdf()
+            with open(pdf_target, "wb") as f_out:
+                f_out.write(pdf_bytes)
+            img_doc.close()
+            target_path = pdf_target
+        except Exception as e:
+            return {"error": f"Image conversion failed: {e}"}
+
+    doc = pymupdf.open(target_path)
+    pages_text = []
+    for page in doc:
+        p_text = page.get_text()
+        ocr_used = False
+        if not p_text.strip():
+            try:
+                tp = page.get_textpage_ocr(language="eng", full=True)
+                p_text = page.get_text("text", textpage=tp)
+                ocr_used = True
+            except Exception as e:
+                p_text = f"OCR FAILED: {e}"
+        pages_text.append({"text": p_text, "ocr_used": ocr_used})
+    doc.close()
+
+    # Also run the extractor
+    extracted = pipeline.extractor.extract_from_pdf(target_path)
+
+    return {
+        "pages": pages_text,
+        "extracted_fields": {
+            "vendor_name": extracted.get("vendor_name"),
+            "invoice_number": extracted.get("invoice_number"),
+            "invoice_date": extracted.get("invoice_date"),
+            "total_due": extracted.get("total_due"),
+            "vendor_tax_id": extracted.get("vendor_tax_id"),
+            "po_reference": extracted.get("po_reference"),
+            "line_items_count": len(extracted.get("line_items", [])),
+            "line_items": extracted.get("line_items", []),
+        }
+    }
 
 class LineItemModel(BaseModel):
     description: str

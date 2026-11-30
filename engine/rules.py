@@ -283,7 +283,11 @@ class APRuleEngine:
                 recommended_action = "Approved for payment."
         elif decision == "FLAGGED_FOR_REVIEW":
             headline = "Needs review before payment"
-            if price_hikes:
+            if extracted.get("is_scanned_image"):
+                headline = "Scanned photo requires verification"
+                exec_summary = "Document is a physical camera photo/scan. No digital text stream was present; optical review needed before releasing funds."
+                recommended_action = "Confirm vendor details and line totals against paper document."
+            elif price_hikes:
                 exec_summary = f"Price is higher than contracted on {po_rec['po_number'] if po_rec else 'PO'}: {price_hikes[0]}."
                 recommended_action = "Hold payment and request a revised invoice or credit note."
             elif not vendor_rec or not vendor_match.get("matched"):

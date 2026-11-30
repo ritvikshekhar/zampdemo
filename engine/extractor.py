@@ -34,9 +34,8 @@ class InvoiceExtractor:
             if not p_text.strip():
                 try:
                     tp = page.get_textpage_ocr(language="eng", full=True)
-                    p_text = tp.extractText()
+                    p_text = page.get_text("text", textpage=tp)
                 except Exception:
-                    # Vision OCR Fallback: in production, calls cloud Document AI / Vision API
                     p_text = ""
             pages_text.append(p_text)
             full_text += p_text + "\n"
@@ -51,6 +50,24 @@ class InvoiceExtractor:
         return parsed_data
 
     def _parse_text(self, text: str) -> Dict[str, Any]:
+        if not text.strip():
+            return {
+                "invoice_number": None,
+                "invoice_date": None,
+                "due_date": None,
+                "po_reference": None,
+                "vendor_name": "Scanned Document (Image Only)",
+                "vendor_tax_id": None,
+                "subtotal": 0.0,
+                "tax": 0.0,
+                "extra_fee_label": None,
+                "extra_fee_amount": 0.0,
+                "total_due": 0.0,
+                "line_items": [],
+                "raw_text": "",
+                "is_scanned_image": True
+            }
+
         lines = [line.strip() for line in text.split("\n") if line.strip()]
 
         # 1. Invoice Number
@@ -58,10 +75,12 @@ class InvoiceExtractor:
         invoice_number = inv_num_match.group(1).strip() if inv_num_match else None
 
         # 2. Invoice Date & Due Date
-        date_match = re.search(r'\bDate:\s*([0-9]{4}-[0-9]{2}-[0-9]{2})', text, re.IGNORECASE)
+        date_match = re.search(r'\b(?:Dated?|Date):\s*([0-9]{1,4}[-/ ][A-Za-z0-9]{2,4}[-/ ][0-9]{2,4})', text, re.IGNORECASE)
+        if not date_match:
+            date_match = re.search(r'\bDate:\s*([0-9]{4}-[0-9]{2}-[0-9]{2})', text, re.IGNORECASE)
         invoice_date = date_match.group(1).strip() if date_match else None
 
-        due_date_match = re.search(r'Payment\s+Due:\s*([0-9]{4}-[0-9]{2}-[0-9]{2})', text, re.IGNORECASE)
+        due_date_match = re.search(r'Payment\s+Due:\s*([0-9]{1,4}[-/ ][A-Za-z0-9]{2,4}[-/ ][0-9]{2,4})', text, re.IGNORECASE)
         due_date = due_date_match.group(1).strip() if due_date_match else None
 
         # 3. PO Reference
@@ -69,33 +88,39 @@ class InvoiceExtractor:
         po_reference = None
         if po_match:
             raw_po = po_match.group(1).strip()
-            # If it's like 'PO-2026-101'
             explicit_po = re.search(r'(PO-[0-9]{4}-[0-9]+)', raw_po, re.IGNORECASE)
             if explicit_po:
                 po_reference = explicit_po.group(1).upper()
             else:
                 po_reference = raw_po
 
-        # 4. Tax ID / EIN
-        tax_id_match = re.search(r'Tax\s*ID\s*(?:/\s*EIN)?:\s*([A-Za-z0-9\-]+)', text, re.IGNORECASE)
+        # 4. Tax ID / EIN / GSTIN
+        tax_id_match = re.search(r'(?:Tax\s*ID(?:\s*/\s*EIN)?|GSTIN(?:\s*/\s*UIN)?):\s*([A-Za-z0-9\-]+)', text, re.IGNORECASE)
         tax_id = tax_id_match.group(1).strip() if tax_id_match else None
 
         # 5. Vendor Name
         vendor_name = None
         if len(lines) > 0:
             vendor_name = lines[0]
-            # Verify it's not a generic word
-            if vendor_name.upper() in ("INVOICE", "BILL TO:", "DESCRIPTION"):
+            if vendor_name.upper() in ("INVOICE", "TAX INVOICE", "BILL TO:", "DESCRIPTION"):
                 vendor_name = lines[1] if len(lines) > 1 else "Unknown Vendor"
 
         # 6. Financial Totals
-        total_match = re.search(r'Total\s+Due:\s*\$?([0-9,]+\.[0-9]{2})', text, re.IGNORECASE)
-        total_due = float(total_match.group(1).replace(",", "")) if total_match else 0.0
+        total_match = re.search(r'(?:Total\s+Due|Total\s+Amount|Grand\s+Total|Total)\s*:\s*\$?([0-9,]+\.[0-9]{2})', text, re.IGNORECASE)
+        if total_match:
+            total_due = float(total_match.group(1).replace(",", ""))
+        else:
+            amounts = re.findall(r'\$?([0-9,]+\.[0-9]{2})', text)
+            if amounts:
+                clean_amts = [float(a.replace(",", "")) for a in amounts]
+                total_due = max(clean_amts) if clean_amts else 0.0
+            else:
+                total_due = 0.0
 
         subtotal_match = re.search(r'Subtotal:\s*\$?([0-9,]+\.[0-9]{2})', text, re.IGNORECASE)
         subtotal = float(subtotal_match.group(1).replace(",", "")) if subtotal_match else total_due
 
-        tax_match = re.search(r'Tax\s*(?:\([^)]+\))?:\s*\$?([0-9,]+\.[0-9]{2})', text, re.IGNORECASE)
+        tax_match = re.search(r'(?:Output\s+CGST|Tax\s*(?:\([^)]+\))?):\s*\$?([0-9,]+\.[0-9]{2})', text, re.IGNORECASE)
         tax = float(tax_match.group(1).replace(",", "")) if tax_match else 0.0
 
         extra_fee_amount = 0.0
